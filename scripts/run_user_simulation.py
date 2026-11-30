@@ -67,6 +67,8 @@ def _score(row: dict, trajectory, picked_paper_id: str | None) -> dict:
         # docs/USER_SIMULATION_FINDINGS.md).
         if "components" in expected:
             components = expected["components"]
+            if not components:
+                return out  # no sub-questions to score against; leave out answer_f1 etc.
             answers = [a for c in components for a in c["answers"]]
             out["answer_f1"] = sum(answer_f1(final_answer, c["answers"]) for c in components) / len(components)
         else:
@@ -120,11 +122,22 @@ def main():
     if args.limit:
         rows = rows[: args.limit]
 
+    run_config = {"model": args.model, "base_url": args.base_url, "temperature": args.temperature}
+
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     if out_path.exists():
-        done = {json.loads(l)["probe_id"] for l in open(out_path, encoding="utf-8") if l.strip()}
+        existing = [json.loads(l) for l in open(out_path, encoding="utf-8") if l.strip()]
+        done = {r["probe_id"] for r in existing}
+        prior_config = next((r["run_config"] for r in existing if "run_config" in r), None)
+        if prior_config is not None and prior_config != run_config:
+            raise SystemExit(
+                f"{out_path} already has results from a different run_config "
+                f"({prior_config}) than this invocation ({run_config}). Resuming would "
+                "silently mix two configurations into one file with no field to tell "
+                "them apart -- pass a different --out instead."
+            )
         print(f"resuming: {len(done)} probes already recorded in {out_path}")
 
     with open(out_path, "a", encoding="utf-8") as out_f:
@@ -138,6 +151,7 @@ def main():
                 "probe_id": probe_id, "category": row["category"], "question": row["question"],
                 "paper_id_hint": row.get("paper_id_hint"), "target_paper_id": row.get("target_paper_id"),
                 "session_id": row.get("session_id"), "turn": row.get("turn"),
+                "run_config": run_config,
             }
             if paper_id is None:
                 record["no_match"] = True

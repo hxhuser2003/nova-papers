@@ -1,6 +1,6 @@
 import json
 
-from backend.qasper_corpus import QasperCorpus
+from backend.qasper_corpus import QasperCorpus, _capped_tokens
 
 
 def _write_fixture(tmp_path):
@@ -72,6 +72,23 @@ def test_read_recovers_noisy_para_id_variants_seen_in_real_traffic(tmp_path):
 def test_read_on_unknown_para_id_with_digits_still_returns_an_error_string(tmp_path):
     corpus = QasperCorpus(_write_fixture(tmp_path))
     assert corpus.read("p1", "para_id:p_99") == "[error] para_id:p_99 not found"
+
+
+def test_read_anchors_on_p_prefix_rather_than_the_first_number_seen(tmp_path):
+    # A bare-digit fallback (no anchoring) would grab "3" here and silently
+    # return the wrong paragraph instead of p_1 -- caught in code review
+    # before this shape was ever seen in real traffic.
+    corpus = QasperCorpus(_write_fixture(tmp_path))
+    result = corpus.read("p1", "see p_1 in section 3")
+    assert result == "[p_1] (Method) We propose a group relative baseline instead of a learned value function."
+
+
+def test_capped_tokens_preserves_light_repetition_but_caps_heavy_repetition():
+    tokens = ["answers"] * 2 + ["context"] * 500 + ["unique"]
+    capped = _capped_tokens(tokens)
+    assert capped.count("answers") == 2  # legitimate double use kept in full
+    assert capped.count("context") == 3  # MAX_QUERY_TERM_REPEATS, not 500
+    assert capped.count("unique") == 1
 
 
 def test_read_truncation_only_applies_to_search_not_read(tmp_path):

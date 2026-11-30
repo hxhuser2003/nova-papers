@@ -20,6 +20,31 @@ from backend.retrieval import tokenize
 
 SEARCH_LIMIT = 3
 MAX_PASSAGE_WORDS = 150
+# Caps how many times any single repeated token counts toward a BM25 score
+# below (see _capped_tokens). Picked by sweeping 1/2/3/5 against the 500-
+# question offline find_paper routing check: 1 (full dedup) regresses one
+# real case where a word legitimately repeated twice ("...answers... when
+# answers are not accessible?") lost a deserved score boost; 2 and 3 both
+# fully recover the undeduped baseline (163/500) while still neutralizing
+# the hundreds-of-repetitions spam case (see MAX_QUERY_TERM_REPEATS usage).
+MAX_QUERY_TERM_REPEATS = 3
+
+
+def _capped_tokens(tokens: list[str]) -> list[str]:
+    """rank_bm25's get_scores sums one contribution per *occurrence* in the
+    token list it's given, not per unique term (confirmed by reading its
+    source) -- an uncapped repeated word can dominate a score purely by
+    repetition count, independent of relevance. Capping (not fully
+    deduping) preserves a short, legitimate repetition's normal weight
+    while still neutralizing a long run of the same padding/filler word."""
+    counts: dict[str, int] = {}
+    capped = []
+    for t in tokens:
+        n = counts.get(t, 0)
+        if n < MAX_QUERY_TERM_REPEATS:
+            capped.append(t)
+        counts[t] = n + 1
+    return capped
 
 
 class QasperCorpus:
@@ -64,7 +89,10 @@ class QasperCorpus:
         tokens = tokenize(query)
         if bm25 is None or not tokens:
             return "[no matching passages found]"
-        scores = bm25.get_scores(tokens)
+        # Capped, not deduped (see _capped_tokens): the model's own <search>
+        # query can repeat a word (a known small-model failure mode), which
+        # would otherwise dominate the score purely by repetition count.
+        scores = bm25.get_scores(_capped_tokens(tokens))
         # A single paper is a tiny BM25 corpus (tens of paragraphs), where IDF
         # can collapse to zero for every term (see backend.retrieval.Corpus for
         # the same issue at corpus scale). A lexical overlap bonus keeps an
@@ -89,9 +117,12 @@ class QasperCorpus:
         sometimes wraps the id in noise it was never asked to add (e.g.
         "para_id:p_19", "[p_19]", "para_3" instead of "p_19" -- all observed
         in a 2026-11-29 user-simulation pass, see
-        docs/USER_SIMULATION_FINDINGS.md). The actual para_id is always just
-        a number, so falling back to the first digit run recovers all of
-        these without weakening the exact-match case.
+        docs/USER_SIMULATION_FINDINGS.md). Falls back first to a "p_<digits>"
+        substring specifically (anchored to the actual id shape, so a string
+        with other unrelated numbers in it -- "see p_12 in section 3" -- still
+        resolves to p_12, not 3), and only to the first bare digit run (for
+        "para_3", which has no "p_" at all) if that anchored search finds
+        nothing.
         """
         paper = self.papers.get(paper_id)
         if paper is None:
@@ -99,9 +130,15 @@ class QasperCorpus:
         for p in paper["paragraphs"]:
             if p["para_id"] == para_id:
                 return self._format_passage(p, truncate=False)
-        match = re.search(r"\d+", para_id)
-        if match:
-            normalized = f"p_{match.group()}"
+        candidates = []
+        anchored = re.search(r"p_\d+", para_id)
+        if anchored:
+            candidates.append(anchored.group())
+        else:
+            bare = re.search(r"\d+", para_id)
+            if bare:
+                candidates.append(f"p_{bare.group()}")
+        for normalized in candidates:
             for p in paper["paragraphs"]:
                 if p["para_id"] == normalized:
                     return self._format_passage(p, truncate=False)
@@ -129,14 +166,18 @@ class QasperCorpus:
         # passing the raw token list lets a long, repetitive query (e.g. a
         # paragraph of filler text pasted after a correctly-named paper title,
         # or a repeated reminder phrase) drown out the real title/abstract
-        # signal purely by repeating common words hundreds of times. Dedup
-        # first so a query's score depends on *which* terms it contains, not
-        # how many times each one happens to repeat. Confirmed to fix the two
-        # misrouted long-input probes in docs/USER_SIMULATION_FINDINGS.md
-        # (input_edge-01, input_edge-09) without changing any of the 500
-        # single-occurrence-query offline routing-accuracy probes.
+        # signal purely by repeating common words hundreds of times. Capping
+        # (not fully deduping -- see _capped_tokens) fixes that while still
+        # giving a legitimately-repeated word its normal extra weight: a full
+        # dedup (cap=1) was tried first and regressed a real case where a
+        # word repeated twice in ordinary phrasing ("...answers... when
+        # answers are not accessible?") lost the score boost that had made
+        # it route correctly. Swept cap in {1,2,3,5} against the 500-question
+        # offline routing check: 2 and 3 both fully recover the undeduped
+        # baseline (163/500) while still fixing the two misrouted long-input
+        # probes in docs/USER_SIMULATION_FINDINGS.md (input_edge-01, -09).
         query_tokens = set(tokens)
-        scores = bm25.get_scores(list(query_tokens))
+        scores = bm25.get_scores(_capped_tokens(tokens))
         scores = [
             score + 0.5 * len(query_tokens & set(para_tokens))
             for score, para_tokens in zip(scores, tokenized)
