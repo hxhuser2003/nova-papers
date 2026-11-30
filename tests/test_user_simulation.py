@@ -32,3 +32,9 @@ def test_read_argument_shape_is_not_read_success():
     assert got['read_arguments']==['[p_39]']
     assert got['invalid_read_argument_count']==1
     assert got['yes_no_format_ok'] is False
+
+def test_partial_answer_on_failed_stream_scores_zero():
+    row={'answer':'Yes','error':'stream ended early','statuses':['Drafting answer…'],'completed':False,'expected':{'answers':[{'answer_type':'yes_no','answer_text':'Yes'}]}}
+    got=describe(row,{})
+    assert got['answered'] is False
+    assert got['answer_f1']==0.0

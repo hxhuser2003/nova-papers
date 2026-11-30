@@ -1,0 +1,30 @@
+[
+  {
+    "probe_id": "input_edge-01",
+    "chars": 3999,
+    "explicit_title_target_id": "1910.05603",
+    "short_control_question": "In the paper \"VAIS ASR: Building a conversational speech recognition system using language model combination\", What is the language model combination technique used in the paper?",
+    "short_control_local_result": "1910.05603",
+    "long_local_results": [
+      "1903.04715",
+      "1903.04715",
+      "1903.04715"
+    ],
+    "long_browser_result": "1903.04715",
+    "interpretation": "Deterministic local routing reproduction, no new model requests; repeated calls are not independent samples."
+  },
+  {
+    "probe_id": "input_edge-09",
+    "chars": 4000,
+    "explicit_title_target_id": "1910.05603",
+    "short_control_question": "In the paper \"VAIS ASR: Building a conversational speech recognition system using language model combination\", What is the language model combination technique used in the paper?",
+    "short_control_local_result": "1910.05603",
+    "long_local_results": [
+      "1906.03538",
+      "1906.03538",
+      "1906.03538"
+    ],
+    "long_browser_result": "1906.03538",
+    "interpretation": "Deterministic local routing reproduction, no new model requests; repeated calls are not independent samples."
+  }
+]

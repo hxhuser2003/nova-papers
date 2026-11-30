@@ -1,0 +1,29 @@
+{
+  "initial_source_commit": "7f20244c31ac5ecf2a14fa9621e9bd16eef34a09",
+  "continuation_source_head": "76077e5",
+  "separate_external_behavior_commit": "47c55ac",
+  "runtime_commit": "unobservable",
+  "runtime_checkpoint_hash": "unobservable",
+  "segments": [
+    {
+      "name": "initial",
+      "n": 80,
+      "categories": "ideal through vague",
+      "endpoint": "https://8127-gpu-t4-s-usw1b0-36e9jr6bnf2ge-b.us-west1.prod.r.colab.dev/"
+    },
+    {
+      "name": "restored-2026-11-29",
+      "n": 60,
+      "categories": "typos, adversarial, input_edge, multi_turn",
+      "endpoint": "https://8127-gpu-t4-s-usw4b1-1biqx2xqq8jae-b.us-west4.prod.r.colab.dev/"
+    }
+  ],
+  "source_file_sha256": {
+    "backend/main.py": "981d716ff7dce192715b4937e00aeed71b9fac58309f8a63836f23b61812d3cf",
+    "backend/agent_loop.py": "fbedb9f6f08ee3d7fcc14d0b12e7abcff7e8ebaf3aaba1e15417536fb93de406",
+    "backend/qasper_corpus.py": "43cc39b7a14deeb686b46d371fc77cb0a7a71844a3ceebe886d0a948ce2296ae",
+    "backend/reward.py": "bf90897790bef849dad736f4beb86391032d6610714276da4d46063fde676c55",
+    "frontend/src/App.tsx": "ef1026331d11fb7e8b2feac96c81bf8e6630f2a5405e2ba99db7462d5401570c",
+    "docs/USER_SIMULATION_TEST_PLAN.md": "b5e9551e7f49be9316b8e1743c629f1754ec3f1106551ef6f4fba2c68b977849"
+  }
+}

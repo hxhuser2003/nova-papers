@@ -95,7 +95,7 @@ def describe(row,titles):
     abstain=bool(answered and re.fullmatch(r'\s*unanswerable[.!]?\s*',answer,re.I))
     expected=row.get('expected')
     components=expected.get('components',[expected]) if expected else []
-    score=statistics.mean(answer_f1(answer,c['answers']) for c in components) if components else None
+    score=statistics.mean(answer_f1(answer if answered else None,c['answers']) for c in components) if components else None
     gold_unanswerable=all(all(a['answer_type']=='unanswerable' for a in c['answers']) for c in components) if components else None
     read_args=[s[len('Reading paragraph '):] for s in statuses if s.startswith('Reading paragraph ')]
     yes_no=bool(components and all(a['answer_type']=='yes_no' for c in components for a in c['answers']))
@@ -122,7 +122,7 @@ def analyze():
     (OUT/'scored.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows))
     fields=['probe_id','category','selected_paper_id','paper_id_hint','paper_match','answered','unanswerable','answer_f1','rounds_observed','status_count','read_count','search_count','error_observed','latency_upper_s']
     with (OUT/'summary.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore',lineterminator='\n');writer.writeheader();writer.writerows(rows)
     stats=summarize(rows)
     (OUT/'summary.json').write_text(json.dumps(stats,indent=2)+'\n')
     print(json.dumps(stats,indent=2))

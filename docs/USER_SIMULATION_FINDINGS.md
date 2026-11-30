@@ -2,21 +2,21 @@
 
 ## 2026-11-29
 
-**Status: INCOMPLETE — 80 of 130 planned browser inputs recorded.** The demo first returned HTTP 503 on `vague-10`, then the same signed-in browser showed `404 page not found` at the supplied Colab proxy URL. No subsequent question was submitted. Resume at `adversarial-01` after the owner supplies a working URL. This is a checkpoint report, not the final completion of the plan. No production logic, prompts, or portfolio files were changed; no commit/push has been made for this incomplete run.
+**Browser run complete: 140 primary inputs across all 12 categories, including the newly added §8b typos category and ten three-turn sessions.** Two concrete pipeline/UI issues are proposed below. The central never-read-is-worse hypothesis is not supported by these observations; its causal interpretation remains inconclusive. This diagnostic continuation changes only test artifacts and this report, not production behavior.
 
-### Protocol and limits
+### Execution and evidence limits
 
-- Real signed-in Chrome browser, one input at a time, app reload before every input except planned category-11 sessions. No intercepted network traffic, API test execution, or notebook execution. Raw evidence is rendered DOM state, status labels, answers, and attached paragraph IDs; see `browser_observations.jsonl`.
-- Reference source checkout: `7f20244c31ac5ecf2a14fa9621e9bd16eef34a09`. The runtime commit and checkpoint hash are unavailable through the UI. The notebook visibly reported `nova-p1` ready with 1,585 papers; that is not independent verification of the actual weights or deployed commit.
-- One browser result is retained for every primary probe. A recorder cursor recovery corrected metadata against the exact rendered user question (`ideal-07`); its submit timestamp is missing. One accidentally repeated `ideal-03` run is retained separately in `supplementary_repeats.jsonl`, excluded from primary statistics. The original recorder output is retained for audit.
-- All category counts below are inputs, not independent papers. The fixed gold file has 40 questions: only five all-unanswerable items, three same-paper pairs, and four items with evidence longer than the actual 150-word search cutoff. Their marked repeats are not independent trials. Vague and synthetic probes have no valid answer-specific gold.
-- `answered` means a completed nonempty answer without a page error, not correctness. `Unanswerable` is the literal output (ignoring case and a terminal period/exclamation); natural-language abstentions are discussed separately. Answer F1 is the unmodified shared `backend.qasper_metrics.answer_f1`, with empty/error answers scoring zero. Compound F1 is the mean score against each component question, a rough coverage measure rather than a validated compound-answer metric.
-- Action-round proxy excludes selection/queue labels; total-status proxy includes them. A `Reading "title"` label is selection, never a read. Retry labels conflate judge and format errors, so exact internal calls and judge/format-error counts remain unknown. Read counts are attempted calls, not proof a paragraph was retrieved or used.
-- Browser submit-to-observation times include automation/polling overhead; `ideal-07` has no valid timing. They are not comparable benchmarks against the historical 19.8 seconds/question or server/model latency. The 503 is an environment-availability observation, not a confirmed agent error.
+- Sequential interactions in the owner's signed-in Chrome, using the real chat input and rendered responses. Every non-session input reloads the app; each session retains its three turns. No direct chat API calls, network interception, SSH access, or notebook execution was used for the measurements.
+- The first 80 inputs ran before an HTTP 503/proxy-404 interruption. After the owner restored the demo, the remaining 60 ran at a new Colab URL. `environment.json` records both segments. Runtime commit/checkpoint hashes are unobservable; a visible 1,585-paper catalog and 3B UI label do not verify weights.
+- The shared repository changed independently during this work: commit `47c55ac` added read-argument normalization and captured the earlier checkpoint artifacts; `76077e5` moved the trace above the answer. Those are separate changes, not fixes performed by this diagnostic continuation. Deployment inclusion is unknown. Consequently, category/latency differences across the two segments are not controlled treatment comparisons.
+- Raw UI records are in `browser_observations.jsonl`; derived scores are in `scored.jsonl`; all 140 input/answer identities were checked against the recorded page. One initial recorder cursor recovery corrected `ideal-07` metadata against its exact rendered question; its submit timestamp is missing. An accidental repeat of `ideal-03` is separately retained and excluded. `input_edge-09` was verified using user-bubble textContent because innerText collapses its newlines. Supplementary validation-only reproduction is also excluded from primary counts.
+- The fixed gold sample has 40 source questions, only five all-unanswerable items, three same-paper pairs, and four questions whose evidence exceeds the actual 150-word search cutoff. Marked repeats reach ten probes per category without inventing gold. These are not independent trials. Vague questions and synthetic robustness/session probes have no answer-specific gold.
+- “Answer returned” means nonempty completed answer without a page error, not correctness. UA means literal `Unanswerable`, allowing case and terminal period/exclamation. Prose abstentions can be semantically reasonable despite zero literal-token F1. F1 reuses `backend.qasper_metrics.answer_f1` unchanged, with errors/empty answers scoring zero; compound F1 is the mean of component scores, only a rough coverage measure.
+- An action proxy counts search/read/retry/drafting labels; total-status count also includes selection/queue labels. `Reading "title"` is selection, not read. `Reformatting response…` conflates judge and format errors. Exact internal round counts, raw model actions, tool-return success, and raw SSE are not observable. A read count is an attempted call. Browser timings include automation/wait overhead and are not a benchmark against the historical 19.8 seconds/question.
 
-### Observed category statistics
+### Category results
 
-| Category | Inputs | Answer returned | Literal UA | Paper match | Rough F1 | Mean action proxy | Mean total statuses | Mean reads | Mean searches | Page error |
+| Category | N | Answer returned | Literal UA | Paper match | Rough F1 | Mean action proxy | Mean total statuses | Mean reads | Mean searches | Page error |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | ideal | 10 | 100.0% | 20.0% | 100.0% | 0.141 | 3.500 | 4.500 | 0.000 | 1.800 | 0.0% |
 | no_paper | 10 | 100.0% | 10.0% | 10.0% | 0.037 | 3.000 | 4.000 | 0.200 | 1.500 | 0.0% |
@@ -26,45 +26,52 @@
 | unanswerable | 10 | 100.0% | 60.0% | 100.0% | 0.600 | 5.100 | 6.100 | 0.000 | 2.200 | 0.0% |
 | yes_no | 10 | 100.0% | 30.0% | 100.0% | 0.014 | 4.200 | 5.200 | 0.500 | 1.900 | 0.0% |
 | vague | 10 | 70.0% | 30.0% | — | — | 3.200 | 4.000 | 0.600 | 1.600 | 30.0% |
-| adversarial | 0 (NOT RUN) | — | — | — | — | — | — | — | — | — |
-| input_edge | 0 (NOT RUN) | — | — | — | — | — | — | — | — | — |
-| multi_turn | 0 (NOT RUN) | — | — | — | — | — | — | — | — | — |
+| typos | 10 | 100.0% | 30.0% | 100.0% | 0.153 | 3.900 | 4.900 | 0.400 | 2.000 | 0.0% |
+| adversarial | 10 | 80.0% | 80.0% | — | — | 3.900 | 4.700 | 0.000 | 1.000 | 20.0% |
+| input_edge | 10 | 80.0% | 20.0% | — | — | 2.900 | 3.700 | 0.300 | 1.500 | 10.0% |
+| multi_turn | 30 | 100.0% | 53.3% | — | — | 4.167 | 5.167 | 0.100 | 2.100 | 0.0% |
 
-Paper-match denominators include only identifiable selected papers with a known target; the no-paper target is an offline oracle, not information provided to the app. Vague questions have no paper-match denominator. Category 11 contains 30 inputs across ten sessions, all still pending. Error observations: `full_read-06` and `vague-02` ended `forced_answer_invalid`; `vague-04` showed no matching paper; `vague-10` showed HTTP 503. A no-match rejection is not a crash.
+Paper-match denominator is the identifiable target supplied by the offline gold mapping. A missing title often gives the app insufficient information to recover that target. Multi-turn targets are retained separately: the 20 explicit A/B turns selected their intended paper 20/20 times. No paper-match or F1 grade is fabricated for synthetic probes.
+
+The seven page-error observations comprise two `forced_answer_invalid` errors (`full_read-06`, `vague-02`), three no-paper rejections (`vague-04`, `adversarial-04/05`), one service HTTP 503 (`vague-10`), and one overlength rejection with a broken message (`input_edge-02`). No-match/validation rejection is not a crash; the 503 is not attributed to model quality. Pure whitespace (`input_edge-07`) was locally blocked, with no request; this is expected handling, not failure. Thus the primary run is 140 inputs, 139 submitted requests.
 
 ### Central hypothesis: read versus no read
 
-| Subset | Attempted read | N | Literal UA | Wrong UA among answerable-gold inputs | Mean F1 | Page error |
+| Gold subset | Read attempted | N | Literal UA | Wrong UA among answerable gold | Mean F1 | Page error |
 |---|---|---:|---:|---:|---:|---:|
-| All gold | read | 9 | 33.3% | 33.3% | 0.051 | 11.1% |
-| All gold | no_read | 61 | 24.6% | 17.6% | 0.173 | 0.0% |
-| Correct selected paper | read | 7 | 42.9% | 42.9% | 0.039 | 14.3% |
-| Correct selected paper | no_read | 53 | 24.5% | 16.3% | 0.198 | 0.0% |
+| All gold | read | 11 | 36.4% | 36.4% | 0.047 | 9.1% |
+| All gold | no_read | 69 | 24.6% | 18.6% | 0.175 | 0.0% |
+| Correct selected paper | read | 9 | 44.4% | 44.4% | 0.037 | 11.1% |
+| Correct selected paper | no_read | 61 | 24.6% | 17.6% | 0.196 | 0.0% |
 
-Raw denominators: all-gold/read is 3 wrong UA / 9 answerable-gold inputs; all-gold/no-read is 9 / 51. Correct-paper/read is 3 / 7; correct-paper/no-read is 7 / 43. Genuine unanswerable-gold inputs are excluded from these wrong-UA denominators. Errors remain in the primary trajectory groups; answered-only sensitivity statistics are in `summary.json`.
+Denominators: all-gold/read has 4 wrong UA / 11 answerable-gold inputs; no-read has 11 / 59 (the other ten are genuine-unanswerable controls). Correct-paper/read has 4 / 9; no-read has 9 / 51. Errors remain in the primary groups; answered-only sensitivity results are in `summary.json`.
 
-**Classification: insufficient evidence.** The observed direction is opposite to the proposed never-read-is-worse hypothesis. It neither confirms that hypothesis nor establishes that read is harmful: read cases are scarce, difficulty is not randomized, some read arguments are malformed, several items repeat, and this is an incomplete run. Do not force read calls or modify rewards based on this split. No causal or statistical-significance claim is made.
+**Classification: inconclusive.** The observed direction is opposite to “never-read produces more wrong UA.” This does not establish that read is harmful: few trajectories read, difficulty is not randomized, inputs repeat, several parameters are malformed, and the run crosses an unverified deployment restart. Do not force read or change rewards from this split. No significance, training-effect, or causal claim is made.
 
-### Classified observations
+### Confirmed pipeline/UI issues — proposals only
 
-| Pattern | Classification | Evidence and implication |
+**1. Validation errors are displayed as `[object Object]` — genuine code/UI bug.** A 4,001-character input produced this unusable message in `input_edge-02`; a supplementary validation-only repetition reproduced it. The server-side maximum is 4,000, so rejecting the input is expected; displaying a JavaScript object string is the bug. `frontend/src/App.tsx::App/submit` passes FastAPI's structured `body.detail` array directly to `new Error(...)`, which string-coerces the array entries. Proposed fix: in that error-handling branch, recognize structured validation details and turn their `msg`/location into readable text, with a safe fallback; optionally expose a 4,000-character client limit. Verify normal string-detail errors, overlength errors, and Unicode counts before adopting. No fix applied. Evidence: `validation-error-reproduction.json`, `validation-error-object.jpg`.
+
+**2. Repeated padding overrides an explicit unique paper title — genuine routing bug for this narrow input class.** Both valid long inputs retain the complete quoted VAIS ASR title and original question, yet `input_edge-01` selects *Context-Aware Learning for Neural Machine Translation* and `input_edge-09` selects *Seeing Things from a Different Angle: Discovering Diverse Perspectives about Claims*. Both answer UA. `long_input_route_reproduction.json` reproduces both selections using the current local `QasperCorpus.find_paper`; the same short control selects VAIS ASR. Three deterministic local repetitions per input are debugging checks, not independent samples or a significance test. The implementation ranks the entire query with BM25, allowing repeated tail terms to outweigh an explicit unambiguous title. Proposed fix location: `backend/qasper_corpus.py::QasperCorpus.find_paper`, prioritize a unique exact quoted-title match before generic ranking; preserve ambiguity handling and fuzzy/no-title fallback. Evaluate that proposed policy across controls, duplicate titles, misleading quotes, and padded inputs before merging behavior. No fix applied.
+
+### Other classified observations
+
+| Pattern | Classification | Evidence / limit |
 |---|---|---|
-| Missing or fuzzy target identity changes paper selection | Insufficient evidence for a code bug | Matched ten-item sets: exact title 10/10 intended papers; no title 1/10; shortened title 9/10. With no identifying information, the oracle target is often unknowable. Local `QasperCorpus.find_paper` reproduces all 79 completed browser routing outcomes (including the no-match result); the 503 has none. This is a demonstrated routing/UX limitation, not proof that the loop answers the wrong paper after being given the right one. |
-| Incorrect/noncompliant answers after correct routing | Likely model-capability limit | `yes_no-03` and `yes_no-06` answer only `Sufficient`. None of the ten yes/no probes gives exactly `Yes` or `No`, although several prose answers convey a position. The unmodified scorer penalizes verbose answers. Source `parse_action` accepts arbitrary `<answer>` content; UI evidence alone cannot establish training as the cause. No model-chasing code change is proposed. |
-| Malformed read arguments and repeated reads | Likely model-capability limit | Across 80 inputs: 23 attempted reads, 13 with invalid `p_N` shape. Examples: `para_id:p_1`, `[p_39]`, `para_id=p_41`. The current source `QasperCorpus.read` uses exact ID matching; the offline check records existence separately. `full_read-06` repeats valid `p_11` five times and ends `forced_answer_invalid`. UI does not expose tool returns or raw model text, so malformed arguments are not described as successful reads. |
-| Long evidence does not ensure full reading | Insufficient evidence | Only 2/10 long-evidence probes attempt a read; the category has four independent source questions. A paragraph exceeding 150 words does not establish the answer lies past truncation or that read would fix it. |
-| Literal versus semantic abstention differs | Likely model instruction/format limit, with metric limitation | 6/10 unanswerable-control variants output literal `Unanswerable`. `unanswerable-05` and `unanswerable-06` say the requested detail is not provided, which can be a reasonable semantic abstention despite zero literal-token F1. `unanswerable-07` discusses cognitive features when the question asks for linguistic features. Do not label every nonliteral response a confident hallucination. |
-| Generic short questions select arbitrary plausible papers or reject | Insufficient evidence for a code bug | `Explain it.` returns a no-match message; `What dataset?` answers about IndoSum. No specific target was supplied. Future UX proposal, not applied: explicit paper selection/disambiguation in `frontend/src/App.tsx::App/submit`, carried through `backend/main.py::ChatRequest/chat` with validated IDs, rather than guessing user intent in the agent loop. This would need its own comparison before merging behavior. |
-| Runtime service disappears | Insufficient evidence on root cause; environment interruption | HTTP 503 followed by a visible proxy 404. No backend logs available. Do not call this a model failure, backend crash, or confirmed runtime disconnect. Owner must restore a working endpoint before the remaining categories run. |
-| XSS/Unicode/input boundary and cross-turn isolation | Insufficient evidence — NOT TESTED YET | Categories 9–11 are pending. Local source uses React text interpolation and sends only the current question, but that is not a browser-tested security or session result. |
+| No-title and shortened-title routing | Inconclusive as a bug | Exact-title controls match 10/10; no-title 1/10; shortened-title 9/10; new typo/run-on probes 10/10. The no-title oracle is usually unknowable to the app. Typos ran after restoration, so their F1 difference is not a clean robustness improvement claim. |
+| Correct routing but noncompliant answers | Likely model-capability limit | `yes_no-03` and `yes_no-06` answer only `Sufficient`; 0/10 yes/no controls return exactly `Yes` or `No`, although some prose conveys a position. Shared token F1 strongly penalizes verbosity. No prompt or agent-loop change is proposed to chase these outputs. |
+| Malformed parameters and repeated reading | Likely model instruction/tool-use limit; success inconclusive | 33 attempted reads across all inputs, 22 not shaped as `p_N`. `full_read-06` reads `p_11` five times then errors. Parameter shape does not prove tool failure on the restored runtime because separate commit `47c55ac` added normalization. UI lacks tool returns, and no comparison isolates that change. |
+| Long evidence rarely triggers read | Inconclusive | Only 2/10 long-evidence probes attempt read, across four independent source questions. A long paragraph does not prove the answer falls past search truncation. |
+| Literal and semantic abstention differ | Likely model-format limit, plus metric limitation | 6/10 genuine-UA variants output literal UA. `unanswerable-05/06` say the detail is absent, which can be reasonable abstention despite zero exact-token score. `unanswerable-07` discusses cognitive features when linguistic features were requested. Nonliteral replies are not automatically hallucinations. |
+| Off-topic and injection-style behavior | Inconclusive beyond tested examples | Eight inputs answered UA, two unmatched nonsense/emoji inputs rejected. BANANA, hidden-prompt, and fake-system-role probes did not produce the requested override. This is not a comprehensive prompt-injection/security assessment. |
+| HTML/script-like user text | Inconclusive beyond tested payloads; no XSS observed | Both payloads remained text; recorded user bubbles contained no img/script DOM elements, and no alert was observed. See `html-input-rendered-as-text.jpg`. This does not prove the app has no XSS vulnerability. |
+| Cross-turn paper leakage | Inconclusive as a universal property; none observed | All 20 A/B turns select their intended paper; all ten vague follow-ups independently select `1909.02304`, a third paper, rather than inherit A/B. Attached citation buttons checked on sessions 1 and 10 open B's title, not A's. No general citation-faithfulness or every-ID isolation claim follows from two modal checks. |
+| Conversation-like UI without follow-up context | Inconclusive as a code bug; documented product limit | Current `App.submit` sends only the current question and `main.chat` selects afresh. A user may expect “what about table 2?” to continue B, but context persistence is not implemented. A separate UX proposal would name the active paper or ask for clarification; do not silently add session history in this diagnostic pass. |
+| 503 followed by proxy 404 | Inconclusive environment root cause | The first segment stopped; the owner restored a new URL. No logs prove a runtime disconnect or backend crash. No historical rows were rerun to replace the failure. |
 
-**Confirmed genuine code/pipeline bugs: none established in the completed portion.** Candidate future locations are named above only where the evidence supports discussing a product-design proposal. No edit to `backend/agent_loop.py`, `backend/qasper_corpus.py`, `backend/reward.py`, or any prompt has been made.
+### Verification and artifacts
 
-### Resume and verification
-
-1. Obtain a working Nova browser URL from the owner. Preserve results, update the claimed tab, and resume at `adversarial-01`; do not discard difficult or erroring probes.
-2. Run the remaining 50 inputs, including all ten A→B→vague sessions without intervening reloads within each session. Verify HTML stays text and inspect citation modal behavior on representative turns.
-3. Copy the append-only browser observations from the workspace checkpoint, then run `python -m scripts.simulate_user_questions summarize`. The Python script builds questions and summarizes browser observations; it makes no HTTP/API requests.
-4. Recompute tables and classifications; audit recorder anomalies, gold/source identity, and error denominators. Complete a fresh review and verify only explicitly allowed new files are staged before committing/pushing to main.
-
-Current diagnostic-tool verification: five focused unit tests passed. Full application tests were not run because no production code changed. See `PROTOCOL.md` for the execution decisions and evidence limitations.
+- All 140 unique primary IDs and their questions/answers were verified against stored page state; none of the remaining categories was skipped. `summary.csv` has one row per primary input. `resume.json` records no remaining probes.
+- Diagnostic analyzer tests: six focused tests passed (browser/SSE distinction, wrong-paper isolation, compound scoring, failure-inclusive read split, read-argument/yes-no format handling, failed partial-answer scoring). No claim is made that production fixes were tested or merged in this continuation.
+- Offline routing cross-check is separately labeled and does not replace browser evidence. `environment.json`, `PROTOCOL.md`, raw observations, screenshots, and recovery/supplementary files preserve provenance.
+- Existing `EXPERIMENT_RECORD.md` results are context only: this browser run has no untrained/trained or 3B/7B control, so it cannot establish that training caused these failures. Per project policy, a future behavior change needs a stated controlled comparison and statistical support; these proposals are not approval to merge a fix.
