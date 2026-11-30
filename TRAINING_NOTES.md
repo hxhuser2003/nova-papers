@@ -899,3 +899,7 @@ mean_diff=+0.0865 t=3.813  显著(更差)
 ```
 
 prompt对齐后**没有显著改善**(第一个检验不显著)——推翻"prompt不匹配是主因"的假设。但跟未训练基线比依然显著更差,而且比上一节还更强(t=3.813 vs t=-2.571)——第二次独立观测到"同代码同prompt条件下训练后比未训练差",指向reward recipe本身系统性有问题,不是偶然或prompt没对齐。judge本身不是独立祸因(跟不带judge训练的比不显著),但也没带来正收益,还挤占了read的轮数预算(forced_answer_invalid从0涨到45)。**决定**:judge方向按"不显著,关闭"处理。下一步该做的是启用`backend/reward.py`里已经设计好但default=0.0的`retrieval_bonus`,而不是继续在judge/prompt这条线打转。完整数字表见`docs/EXPERIMENT_RECORD.md`同日节。
+
+## 2026-11-29 demo部署压测(job 15097334)——跟研究结论无关的工程可行性数据
+
+单GPU+LoRA adapter serve `checkpoints/p1-data1000-step1000`的`/api/chat`,`concurrency=[2,3]`各140请求。并发2:错误率10.7%,p50=20.2s;并发3:错误率12.1%,p50=30.3s(比并发2涨44%)。都没触发25%熔断,低并发下服务可用,但并发敏感、扩容性差——单GPU serving的硬限制。不纳入显著性检验,只是demo可行性参考,完整数字见`docs/EXPERIMENT_RECORD.md`同日节。

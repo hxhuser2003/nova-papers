@@ -875,3 +875,16 @@ SIGNIFICANT at |t|>=1.96
 **judge动作本身不是独立祸因，但也没有带来任何正收益**：跟不带judge训练的`p1-7b-data1000-step1000-newcode`比较不显著（t=1.626），说明judge没有让情况显著更差，但也没有显著更好——574次judge调用挤占了本可以用来`read`的轮数预算（read次数从238降到131），`forced_answer_invalid`从0涨到45，是judge这个设计选择留下的一个可见副作用，但不是本节退步的主因。
 
 **决定**：judge方向按"不显著，关闭"处理，跟R1-R10/P2-P5同样的纪律，不继续追加实验。**真正的瓶颈是reward结构本身**——上面"reward结构诊断"已经指出`correctness`权重最高且跟过程无关、"用read"没有任何正向激励——下一个该做的决定性实验是启用`backend/reward.py`里已经设计好但default=`0.0`的`retrieval_bonus`（或给`read`单独加小bonus），而不是继续在judge/prompt这条线上打转。
+
+## 2026-11-29 demo部署压测（job 15097334，`checkpoints/p1-data1000-step1000`，单GPU + LoRA adapter serve `/api/chat`）
+
+跟reward/训练实验是两条独立的线，目的是验证demo能不能扛得住并发，不是研究结论。`scripts/carc_run_demo_loadtest.sh`，`concurrency=[2,3]`，每档140个请求，`stop_error_rate=0.25`（超过25%错误率会熔断提前停止）。
+
+| concurrency | 请求数 | 成功 | 错误率 | 平均延迟 | p50 | p95 | successful_rps |
+|---|---|---|---|---|---|---|---|
+| 2 | 140 | 125 | 10.7% | 21.4s | 20.2s | 39.4s | 0.081 |
+| 3 | 140 | 123 | 12.1% | 30.9s | 30.3s | 48.9s | 0.083 |
+
+两档都没触发25%熔断，服务在低并发下保持可用。但并发从2到3，平均延迟涨了44%（21.4s→30.9s），说明单GPU部署对并发非常敏感，扩容性差——这是agent多轮调用+单GPU serving的硬限制，不是待优化的bug。另外warmup阶段本身有一次SSE/missing-done失败，服务仍响应，没有阻断测试，值得后续做demo展示前留意。
+
+**结论**：单并发/低并发demo可用，错误率10-12%量级，延迟几十秒量级；不代表系统性能好，只是给"demo能跑"兜底的工程可行性数据，跟agent-vs-RAG的研究结论无关，不纳入显著性检验体系。
