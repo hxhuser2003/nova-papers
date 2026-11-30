@@ -11,6 +11,7 @@ cached, rather than reusing backend.retrieval.Corpus's single global index.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from rank_bm25 import BM25Okapi
@@ -82,13 +83,28 @@ class QasperCorpus:
         return "\n".join(lines) if lines else "[no matching passages found]"
 
     def read(self, paper_id: str, para_id: str) -> str:
-        """The <read> tool: full text of one paragraph."""
+        """The <read> tool: full text of one paragraph.
+
+        para_id is matched exactly first; real traffic shows the model
+        sometimes wraps the id in noise it was never asked to add (e.g.
+        "para_id:p_19", "[p_19]", "para_3" instead of "p_19" -- all observed
+        in a 2026-11-29 user-simulation pass, see
+        docs/USER_SIMULATION_FINDINGS.md). The actual para_id is always just
+        a number, so falling back to the first digit run recovers all of
+        these without weakening the exact-match case.
+        """
         paper = self.papers.get(paper_id)
         if paper is None:
             return f"[error] {paper_id} not found"
         for p in paper["paragraphs"]:
             if p["para_id"] == para_id:
                 return self._format_passage(p, truncate=False)
+        match = re.search(r"\d+", para_id)
+        if match:
+            normalized = f"p_{match.group()}"
+            for p in paper["paragraphs"]:
+                if p["para_id"] == normalized:
+                    return self._format_passage(p, truncate=False)
         return f"[error] {para_id} not found"
 
     def find_paper(self, query: str) -> str | None:

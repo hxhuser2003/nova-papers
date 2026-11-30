@@ -59,6 +59,21 @@ def test_read_on_unknown_para_id_returns_an_error_string(tmp_path):
     assert corpus.read("p1", "p_99") == "[error] p_99 not found"
 
 
+def test_read_recovers_noisy_para_id_variants_seen_in_real_traffic(tmp_path):
+    # All four forms observed in the 2026-11-29 user-simulation pass (see
+    # docs/USER_SIMULATION_FINDINGS.md) instead of the plain "p_1" the agent
+    # was asked to emit.
+    corpus = QasperCorpus(_write_fixture(tmp_path))
+    expected = "[p_1] (Method) We propose a group relative baseline instead of a learned value function."
+    for noisy in ("para_id:p_1", "[p_1]", "para_id=p_1", "para_1"):
+        assert corpus.read("p1", noisy) == expected
+
+
+def test_read_on_unknown_para_id_with_digits_still_returns_an_error_string(tmp_path):
+    corpus = QasperCorpus(_write_fixture(tmp_path))
+    assert corpus.read("p1", "para_id:p_99") == "[error] para_id:p_99 not found"
+
+
 def test_read_truncation_only_applies_to_search_not_read(tmp_path):
     tmp_path = _write_fixture(tmp_path)
     data = json.loads((tmp_path / "papers.jsonl").read_text().splitlines()[0])
