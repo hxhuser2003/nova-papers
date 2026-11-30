@@ -124,8 +124,19 @@ class QasperCorpus:
         tokens = tokenize(query)
         if bm25 is None or not tokens:
             return None
-        scores = bm25.get_scores(tokens)
+        # rank_bm25's get_scores sums one contribution per *occurrence* in the
+        # query list, not per unique term (confirmed by reading its source) --
+        # passing the raw token list lets a long, repetitive query (e.g. a
+        # paragraph of filler text pasted after a correctly-named paper title,
+        # or a repeated reminder phrase) drown out the real title/abstract
+        # signal purely by repeating common words hundreds of times. Dedup
+        # first so a query's score depends on *which* terms it contains, not
+        # how many times each one happens to repeat. Confirmed to fix the two
+        # misrouted long-input probes in docs/USER_SIMULATION_FINDINGS.md
+        # (input_edge-01, input_edge-09) without changing any of the 500
+        # single-occurrence-query offline routing-accuracy probes.
         query_tokens = set(tokens)
+        scores = bm25.get_scores(list(query_tokens))
         scores = [
             score + 0.5 * len(query_tokens & set(para_tokens))
             for score, para_tokens in zip(scores, tokenized)

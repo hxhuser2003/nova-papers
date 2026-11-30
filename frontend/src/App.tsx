@@ -35,6 +35,23 @@ function StatusTimeline({ statuses, active }: { statuses: Status[]; active: bool
   return <div className="timeline" aria-label="Agent progress">{statuses.map((item, i) => <div className="timeline-item" key={`${item.step}-${i}`}><span className={`dot ${item.step} ${i === statuses.length - 1 && active ? 'pulse' : ''}`} /><span>{item.label}</span></div>)}</div>
 }
 
+// FastAPI's own validation errors (e.g. the question going over ChatRequest's
+// max_length) put `detail` on the response body as an array of {msg, ...}
+// objects, not a string -- new Error(detail) on that array stringifies to the
+// unreadable "[object Object]" (confirmed in docs/USER_SIMULATION_FINDINGS.md).
+// This app's own /api/chat error path (backend/main.py's `event("error", ...)`)
+// always sends a plain string `message`, so only the raw-fetch-rejection path
+// needs this.
+function errorMessageFrom(body: unknown, status: number): string {
+  const detail = (body as { detail?: unknown } | null)?.detail
+  if (typeof detail === 'string') return detail
+  if (Array.isArray(detail)) {
+    const msgs = detail.map(d => (d as { msg?: unknown })?.msg).filter((m): m is string => typeof m === 'string')
+    if (msgs.length) return msgs.join('; ')
+  }
+  return `The API returned HTTP ${status}.`
+}
+
 export function App() {
   const [papers, setPapers] = useState<Paper[]>([])
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -63,7 +80,7 @@ export function App() {
     let answer = ''; let sourceList: Source[] = []
     try {
       const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text }), signal: controller.signal })
-      if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.detail || `The API returned HTTP ${response.status}.`) }
+      if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(errorMessageFrom(body, response.status)) }
       if (!response.body) throw new Error('The server did not open a streaming response.')
       const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''; let sawDone = false
       const consume = (raw: string) => {
