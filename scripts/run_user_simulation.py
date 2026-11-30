@@ -57,8 +57,21 @@ def _score(row: dict, trajectory, picked_paper_id: str | None) -> dict:
     if target is not None:
         out["paper_match"] = picked_paper_id == target
     if expected is not None and final_answer is not None:
-        answers = expected["answers"]
-        out["answer_f1"] = answer_f1(final_answer, answers)
+        # "compound" probes (two source questions merged into one) carry
+        # expected["components"] = [{"answers": [...]}, {"answers": [...]}]
+        # instead of a flat expected["answers"] -- every other category with
+        # a non-null `expected` uses the flat form. Score compound as the
+        # mean of each component's F1 against the same single final_answer:
+        # a rough coverage measure, not a validated compound-answer metric
+        # (matches the convention already stated for this category in
+        # docs/USER_SIMULATION_FINDINGS.md).
+        if "components" in expected:
+            components = expected["components"]
+            answers = [a for c in components for a in c["answers"]]
+            out["answer_f1"] = sum(answer_f1(final_answer, c["answers"]) for c in components) / len(components)
+        else:
+            answers = expected["answers"]
+            out["answer_f1"] = answer_f1(final_answer, answers)
         gold_types = {a["answer_type"] for a in answers}
         out["gold_answer_types"] = sorted(gold_types)
         out["literal_unanswerable"] = _literal_unanswerable(final_answer)
