@@ -14,8 +14,8 @@ cd "${SLURM_SUBMIT_DIR:?}"
 # through backend.agent_loop.run_episode against a real vLLM server on this
 # node -- scripts/run_user_simulation.py -- then classifies every failure into
 # a specific, raw-text-backed cause with scripts/analyze_user_simulation.py,
-# writing docs/USER_SIMULATION_FINDINGS.md. Supersedes the 2026-11-29
-# browser-driven partial pass (80/140, interrupted by a Colab disconnect):
+# writing docs/USER_SIMULATION_AUTOMATED.md. Complements the separately
+# preserved, complete 2026-11-29 browser pass:
 # this gets every round's raw model output, which the browser could not see,
 # and isn't subject to Colab's runtime-disconnect risk.
 #
@@ -64,8 +64,9 @@ done
 curl -s "http://127.0.0.1:$VLLM_PORT/v1/models" | grep -q "\"${ADAPTER_NAME}\"" \
     || { echo "FATAL: adapter '${ADAPTER_NAME}' not listed by the server" >&2; exit 1; }
 
-python -m scripts.run_user_simulation --base-url "http://127.0.0.1:${VLLM_PORT}" --model "$ADAPTER_NAME"
+python -m scripts.run_user_simulation --base-url "http://127.0.0.1:${VLLM_PORT}" \
+    --model "$ADAPTER_NAME" --checkpoint "$CHECKPOINT" --base-model "$BASE_MODEL"
 python -m scripts.analyze_user_simulation
 
-echo "Done. Findings: docs/USER_SIMULATION_FINDINGS.md"
+echo "Done. Automated findings: docs/USER_SIMULATION_AUTOMATED.md"
 echo "Raw traces: eval/results/user_simulation_full.jsonl"

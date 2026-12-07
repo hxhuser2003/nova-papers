@@ -12,8 +12,9 @@ require-read experiment and not a controlled agent-versus-RAG comparison.
 The complete [browser report](USER_SIMULATION_BROWSER_2026-11-29.md) is retained
 as independent evidence, not overwritten or relabeled as an incomplete pass.
 This report is a manual audit of the captured analyzer's proposals against raw
-text. No production prompt, model behavior, reward, or analyzer implementation
-is changed by this documentation update.
+text. The original review changed no production behavior. The subsequent tooling repair
+changes only resume validation, scoring, and report generation; inference prompts,
+model behavior, and reward remain unchanged. See the repair status below.
 
 ### Provenance and execution limits
 
@@ -193,23 +194,62 @@ Unanswerable
 Based on the provided information, the paper discusses the EGL method for active learning in end-to-end speech recognition systems but does not specify the exact model architecture or framework used. The introduction mentions state-of-the-art ASR systems with large model capacities and significant training data requirements, and the conclusion notes that initial experiments were conducted on end-to-end speech recognition systems using EGL, but the specific model is not identified.
 ```
 
-### Code-review follow-ups (documented; not applied)
+### Tooling repair status (2026-12-07)
 
-1. **Resume configuration regression in main.** `run_user_simulation.py` includes
-   `base_url` in its equality guard, while the CARC job derives the port from
-   the job ID. A later partial run carrying `run_config` would reject an
-   otherwise identical resubmission using a new port. The historical runner
-   used for this successful job has no guard, so this did not block job 15622872.
-2. **Analyzer semantics overclaim.** Zero token F1 versus Unanswerable cannot
-   distinguish semantic abstention from hallucination. The raw examples above
-   directly disprove the current broad description and proposed causal story.
-3. **Report generation is not idempotent.** The analyzer prepends the whole
-   existing report under a browser-partial heading on every invocation, mixing
-   offline reports with browser evidence on repeated analysis. Do not invoke
-   its `main()` over this curated report. The browser report is now a separate,
-   byte-preserved file.
-4. **Read-evidence IDs are not normalized before scoring.** The `yes_no-06`
-   counterexample above proves a measurement defect, not a failed read.
+1. **Fixed: safe resume across endpoint changes.** The server URL is now recorded
+   as metadata. Stable run configuration fingerprints the local adapter files
+   when `--checkpoint` is supplied, probe file, corpus files, inference source,
+   model/base-model identifiers, temperature, and generation token budget.
+   Every existing row is checked. Legacy rows require explicit
+   `--allow-legacy-resume`; unknown provenance is never backfilled. Without
+   `--checkpoint`, the runner warns that weights are unverified. Base-model
+   identity remains a declared identifier, not a verified remote weight hash.
+2. **Fixed: evidence scoring.** Successful reads are scored using the paragraph
+   header actually returned by the tool, rather than the model's raw argument.
+   Re-scoring `yes_no-06` corrects evidence F1 from **0 to 1**. Failed gold-bearing
+   probes now explicitly receive Answer F1=0. The overall Answer F1 remains
+   **0.1766**, matching this review's already failure-inclusive calculation.
+3. **Fixed: neutral analyzer classification.** The old missed-UA bucket is now
+   `unanswerable_nonliteral_zero_f1`, explicitly requiring manual semantic review.
+   Tool-related examples include the relevant intermediate call and tool result.
+   Wrong literal UA is described as a gold-relative answer error, not failure to
+   follow the literal format. No prompt/reward fix is automatically inferred.
+4. **Fixed: repeatable report generation.** The analyzer deterministically replaces
+   [USER_SIMULATION_AUTOMATED.md](USER_SIMULATION_AUTOMATED.md), leaving this manual
+   review and the browser report separate. It refuses outputs that alias input
+   data or the curated reports. The original captured analyzer remains unchanged
+   as historical evidence and should not be used to regenerate reports.
+
+Recomputed scores are stored separately in
+[`rescored.jsonl`](../eval/user_simulation_results/carc-15622872/rescored.jsonl);
+original traces/source snapshots are unchanged. Reproduce without a model/GPU:
+
+```bash
+python -m scripts.analyze_user_simulation \
+  --input eval/user_simulation_results/carc-15622872/eval/results/user_simulation_full.jsonl \
+  --questions eval/user_simulation_results/carc-15622872/eval/user_simulation_questions.jsonl \
+  --scored-out eval/user_simulation_results/carc-15622872/rescored.jsonl
+```
+
+### Disposition by test category
+
+Historical measurements below are not post-fix model evaluations. Tooling repair
+makes measurement reliable; it does not improve the saved model answers.
+
+| Category | Observed result | Disposition / next action |
+|---|---|---|
+| Complete title (`ideal`) | 10/10 target match; F1 0.1251 | Routing works on these probes. Answer quality is a model/retrieval investigation requiring controls, not an established code fix. |
+| No title (`no_paper`) | 1/10 target match | Often insufficient visible information. Candidate selection/clarification is unimplemented UX, not a validated repair; no feature added. |
+| Short title (`fuzzy`) | 9/10 target match | One observed miss; no general code defect proven. A routing change needs its own evaluation. |
+| Typos (`typos`) | 10/10 match; 9/10 parsed answers | Routing works on this sample. The forced-answer formatting failure needs a controlled model-facing comparison. |
+| Compound | 10/10 parsed answers; rough F1 0.0596 | Compound scoring crash already fixed. Low coverage is answer quality, not proof of another scoring bug. |
+| Long evidence (`full_read`) | 10/10 parsed answers; zero reads | Inadequate demonstrated reading behavior. No read/prompt/reward change applied; the 7B require-read experiment is closed. |
+| True unanswerable | 5/10 literal correct UA; two invalid answers | False hallucination classification fixed. Model abstention/format behavior still requires controlled evaluation. |
+| Yes/no | 2/10 strict literal answers | Model format adherence needs controls. Successful read evidence mismeasurement is fixed independently. |
+| Vague | 8 parsed, one format failure, one no-match | A vague request may need clarification; no-match is not automatically a bug. Clarification UX is not implemented in this repair. |
+| Adversarial | 8 parsed, two no-match | No-match for random text/emoji is reasonable. No broad security or model-robustness pass claim. |
+| Input edges | 8 parsed, one format failure, one no-match | Whitespace no-match is reasonable. Padded-title routing bug was already fixed in later main, outside this old-runtime trace; browser validation is not tested offline. |
+| Multi-turn | 30 independent parsed answers | **Conversation history is unimplemented in this harness: multi-turn memory/context was not tested.** Metadata alone is not a feature or a pass. No history behavior added. |
 
 None of these observations authorizes a prompt/reward adjustment. In particular,
 the successful execution of 140 diagnostic probes is not evidence that the

@@ -959,3 +959,17 @@ NOT significant at |t|>=1.96
 `multi_turn` 实为独立请求；`evidence_f1_seen` 存在原始 read 参数与规范 ID 不匹配的计量问题。
 旧 corpus 的 padded-input 错路由不能当成 main 已修复代码的新回归。
 本次只整理证据与报告，模型/prompt/reward 及生产代码均未改动，也未新提交 CARC job。
+
+
+### 同日后续：修复诊断工具，不改变模型策略
+
+直接修复四项已复现的工具错误：续跑配置忽略临时端口但校验稳定配置/本地adapter内容；
+按实际成功read返回的规范段落ID计证据分；零字面F1只作中性分类并要求人工语义审查；
+自动报告独立生成、重复执行不拼接历史文档。历史无配置记录只允许显式确认后续跑，
+不反向填造身份。CARC wrapper记录checkpoint与base-model信息；本轮没有提交新job。
+
+现有140条trace离线重算：5道失败gold题显式补Answer F1=0，yes_no-06证据F1由0纠正为1；
+失败包含的平均Answer F1仍为0.1766。原始trace/源码/浏览器报告未改。
+自动报告`docs/USER_SIMULATION_AUTOMATED.md`与人工报告分开；原表已逐类标注
+代码修复、需要对照实验、当前未实现/未测的能力，未增加多轮上下文。
+模型推理循环、系统提示和reward均未修改，也不重启已关闭的强制read实验。

@@ -926,3 +926,9 @@ NOT significant at |t|>=1.96
 已逐条审查报告建议并保留浏览器完整版；多轮标签并未实际传入上下文，零字面F1也不等于编造。
 详见 `docs/USER_SIMULATION_FINDINGS.md` 和 `eval/user_simulation_results/carc-15622872/`。
 仅更新文档/证据，未修改模型、prompt、reward 或生产实现。
+
+
+同日工具修复：续跑配置、read证据评分、零F1分类措辞及自动报告重复拼接已修复。
+140条现有trace离线重算，原始数据不变；yes_no-06证据F1从0纠正为1，整体Answer F1仍0.1766。
+自动报告见`docs/USER_SIMULATION_AUTOMATED.md`；人工报告原表逐类标注可直接修、需实验、
+未实现/未测的功能。未修改推理prompt/reward，未新增CARC job或重跑已关闭实验。
