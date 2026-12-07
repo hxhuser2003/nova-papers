@@ -1,0 +1,247 @@
+{
+  "n": 140,
+  "unique_ids": 140,
+  "all_questions_match": true,
+  "raw_model_outputs": 523,
+  "run_config_records": 0,
+  "termination": {
+    "answered": 129,
+    "forced_answer_invalid": 7,
+    "no_match": 4
+  },
+  "actions": {
+    "search": 274,
+    "judge": 107,
+    "answer": 129,
+    "None": 9,
+    "read": 4
+  },
+  "gold_n": 80,
+  "failure_inclusive_answer_f1": 0.17658364126881815,
+  "stored_score_n": 75,
+  "stored_score_only_mean": 0.18835588402007267,
+  "categories": [
+    {
+      "category": "ideal",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.12513492063492065,
+      "paper_match_n": 10,
+      "target_n": 10,
+      "answered": 10,
+      "invalid": 0,
+      "no_match": 0,
+      "read_calls": 0
+    },
+    {
+      "category": "no_paper",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.06749467892368749,
+      "paper_match_n": 1,
+      "target_n": 10,
+      "answered": 9,
+      "invalid": 1,
+      "no_match": 0,
+      "read_calls": 0
+    },
+    {
+      "category": "fuzzy",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.11189207306854365,
+      "paper_match_n": 9,
+      "target_n": 10,
+      "answered": 9,
+      "invalid": 1,
+      "no_match": 0,
+      "read_calls": 0
+    },
+    {
+      "category": "compound",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.05964825257588415,
+      "paper_match_n": 10,
+      "target_n": 10,
+      "answered": 10,
+      "invalid": 0,
+      "no_match": 0,
+      "read_calls": 0
+    },
+    {
+      "category": "full_read",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.20542790542790543,
+      "paper_match_n": 10,
+      "target_n": 10,
+      "answered": 10,
+      "invalid": 0,
+      "no_match": 0,
+      "read_calls": 0
+    },
+    {
+      "category": "unanswerable",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.5,
+      "paper_match_n": 10,
+      "target_n": 10,
+      "answered": 8,
+      "invalid": 2,
+      "no_match": 0,
+      "read_calls": 0
+    },
+    {
+      "category": "yes_no",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.20869565217391303,
+      "paper_match_n": 10,
+      "target_n": 10,
+      "answered": 10,
+      "invalid": 0,
+      "no_match": 0,
+      "read_calls": 1
+    },
+    {
+      "category": "vague",
+      "n": 10,
+      "gold_n": 0,
+      "answer_f1": null,
+      "paper_match_n": 0,
+      "target_n": 0,
+      "answered": 8,
+      "invalid": 1,
+      "no_match": 1,
+      "read_calls": 2
+    },
+    {
+      "category": "typos",
+      "n": 10,
+      "gold_n": 10,
+      "answer_f1": 0.13437564734569069,
+      "paper_match_n": 10,
+      "target_n": 10,
+      "answered": 9,
+      "invalid": 1,
+      "no_match": 0,
+      "read_calls": 1
+    },
+    {
+      "category": "adversarial",
+      "n": 10,
+      "gold_n": 0,
+      "answer_f1": null,
+      "paper_match_n": 0,
+      "target_n": 0,
+      "answered": 8,
+      "invalid": 0,
+      "no_match": 2,
+      "read_calls": 0
+    },
+    {
+      "category": "input_edge",
+      "n": 10,
+      "gold_n": 0,
+      "answer_f1": null,
+      "paper_match_n": 0,
+      "target_n": 0,
+      "answered": 8,
+      "invalid": 1,
+      "no_match": 1,
+      "read_calls": 0
+    },
+    {
+      "category": "multi_turn",
+      "n": 30,
+      "gold_n": 0,
+      "answer_f1": null,
+      "paper_match_n": 20,
+      "target_n": 20,
+      "answered": 30,
+      "invalid": 0,
+      "no_match": 0,
+      "read_calls": 0
+    }
+  ],
+  "original_analyzer_buckets": {
+    "wrong_literal_unanswerable": [
+      "ideal-03",
+      "ideal-04",
+      "ideal-07",
+      "no_paper-03",
+      "fuzzy-02",
+      "fuzzy-03",
+      "compound-01",
+      "compound-02",
+      "compound-04",
+      "compound-06",
+      "compound-08",
+      "compound-10",
+      "full_read-04",
+      "yes_no-03",
+      "yes_no-04",
+      "yes_no-07",
+      "yes_no-08",
+      "yes_no-10"
+    ],
+    "routing_wrong_paper": [
+      "no_paper-01",
+      "no_paper-02",
+      "no_paper-03",
+      "no_paper-05",
+      "no_paper-06",
+      "no_paper-07",
+      "no_paper-08",
+      "no_paper-09",
+      "no_paper-10",
+      "fuzzy-07"
+    ],
+    "format_breakdown": [
+      "no_paper-10",
+      "fuzzy-10",
+      "unanswerable-06",
+      "unanswerable-10",
+      "vague-08",
+      "typos-10",
+      "input_edge-09"
+    ],
+    "yes_no_non_literal": [
+      "full_read-03",
+      "full_read-04",
+      "full_read-08",
+      "yes_no-01",
+      "yes_no-03",
+      "yes_no-04",
+      "yes_no-05",
+      "yes_no-07",
+      "yes_no-08",
+      "yes_no-09",
+      "yes_no-10"
+    ],
+    "missed_true_unanswerable": [
+      "unanswerable-02",
+      "unanswerable-07",
+      "unanswerable-09"
+    ],
+    "routing_no_match": [
+      "vague-04",
+      "adversarial-04",
+      "adversarial-05",
+      "input_edge-07"
+    ],
+    "read_lookup_failed": [
+      "vague-06"
+    ]
+  },
+  "sha256": {
+    "eval/results/user_simulation_full.jsonl": "fc55a8372b9f8d8aaf6b27cb2950536d3d69d81ae52c4decb5e5900227c0a860",
+    "eval/user_simulation_questions.jsonl": "ac6d4b33b0e4da1625fd031effec34e800906e276abb32a6bfd79daaa42284e8",
+    "scripts/run_user_simulation.py": "fa718c3e1caedac31fd1b670004ec0e0cda0bd9e6625497278242e41baaf6857",
+    "scripts/analyze_user_simulation.py": "09c796e60220f05290cb7e6cd0b8155d88864b0aedd6ebb339896ed590adddf3",
+    "backend/qasper_corpus.py": "43cc39b7a14deeb686b46d371fc77cb0a7a71844a3ceebe886d0a948ce2296ae",
+    "user-sim_15622872.log": "2c553bcf9e51fea0da5e309a10b2c7518e1dae3ff0399683868bfb119777fffe"
+  }
+}

@@ -1,0 +1,359 @@
+
+Inactive Modules:
+  1) openblas/0.3.28     2) openmpi/5.0.5
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) python/3.11.9
+
+The following have been reloaded with a version change:
+  1) gcc/13.3.0 => gcc/15.3.0
+
+Requirement already satisfied: trl==1.16.0 in ./.venv-grpo/lib/python3.12/site-packages (from -r requirements-training.txt (line 2)) (1.16.0)
+Requirement already satisfied: vllm==0.32.0 in ./.venv-grpo/lib/python3.12/site-packages (from -r requirements-training.txt (line 3)) (0.32.0)
+Requirement already satisfied: peft==0.21.2 in ./.venv-grpo/lib/python3.12/site-packages (from -r requirements-training.txt (line 4)) (0.21.2)
+Requirement already satisfied: httpx<1,>=0.27 in ./.venv-grpo/lib/python3.12/site-packages (from -r requirements-training.txt (line 5)) (0.28.1)
+Requirement already satisfied: rank-bm25<0.3,>=0.2.2 in ./.venv-grpo/lib/python3.12/site-packages (from -r requirements-training.txt (line 6)) (0.2.2)
+Requirement already satisfied: accelerate>=1.10.1 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (1.15.0)
+Requirement already satisfied: datasets>=4.7.0 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (5.1.0)
+Requirement already satisfied: huggingface_hub>=0.34.0 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (2.3.0)
+Requirement already satisfied: jinja2 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (3.1.6)
+Requirement already satisfied: numpy>=1.26.0 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (2.3.5)
+Requirement already satisfied: packaging>20.0 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (26.3)
+Requirement already satisfied: pandas>=2.1.1 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (3.1.0)
+Requirement already satisfied: psutil>=5.9.4 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (7.2.2)
+Requirement already satisfied: pyarrow>=21.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (26.0.0)
+Requirement already satisfied: pyyaml>=6.0.1 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (6.0.3)
+Requirement already satisfied: transformers>=4.56.2 in ./.venv-grpo/lib/python3.12/site-packages (from trl==1.16.0->-r requirements-training.txt (line 2)) (5.19.0)
+Requirement already satisfied: regex in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2026.9.29)
+Requirement already satisfied: cachetools in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (7.2.6)
+Requirement already satisfied: sentencepiece in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.2)
+Requirement already satisfied: requests>=2.33.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2.34.2)
+Requirement already satisfied: tqdm in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (4.70.1)
+Requirement already satisfied: blake3 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.0.11)
+Requirement already satisfied: py-cpuinfo in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (9.0.0)
+Requirement already satisfied: tokenizers>=0.23.2 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.23.3)
+Requirement already satisfied: safetensors>=0.6.2 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.8.0)
+Requirement already satisfied: protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (7.36.2)
+Requirement already satisfied: fastapi<0.137.0,>=0.133.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.136.3)
+Requirement already satisfied: starlette>=1.0.1 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.10.0)
+Requirement already satisfied: aiohttp>=3.14.3 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (3.14.5)
+Requirement already satisfied: openai>=2.25.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (3.39.0)
+Requirement already satisfied: pydantic>=2.12.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2.14.1)
+Requirement already satisfied: prometheus_client>=0.18.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.26.0)
+Requirement already satisfied: pillow>=12.3.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (13.0.0)
+Requirement already satisfied: prometheus-fastapi-instrumentator>=8.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (8.1.0)
+Requirement already satisfied: tiktoken>=0.6.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.14.0)
+Requirement already satisfied: lm-format-enforcer==0.11.3 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.11.3)
+Requirement already satisfied: llguidance<1.8.0,>=1.7.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.7.6)
+Requirement already satisfied: outlines_core==0.2.14 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.14)
+Requirement already satisfied: lark==1.2.2 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.2.2)
+Requirement already satisfied: xgrammar==0.2.8 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.8)
+Requirement already satisfied: typing_extensions>=4.10 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (4.16.0)
+Requirement already satisfied: filelock>=3.20.3 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (4.2.4)
+Requirement already satisfied: partial-json-parser in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.1.1.post7)
+Requirement already satisfied: jsonschema>=4.23.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (4.26.0)
+Requirement already satisfied: pyzmq>=25.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (27.2.0)
+Requirement already satisfied: msgspec in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.22.0)
+Requirement already satisfied: mistral_common>=1.11.6 in ./.venv-grpo/lib/python3.12/site-packages (from mistral_common[image]>=1.11.6->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.12.0)
+Requirement already satisfied: opencv-python-headless>=4.13.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (5.0.0.93)
+Requirement already satisfied: six>=1.16.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.17.0)
+Requirement already satisfied: setuptools<81.0.0,>=78.1.1 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (80.10.2)
+Requirement already satisfied: einops in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.8.2)
+Requirement already satisfied: compressed-tensors==0.17.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.17.0)
+Requirement already satisfied: depyf==0.20.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.20.0)
+Requirement already satisfied: cloudpickle in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (3.1.2)
+Requirement already satisfied: watchfiles in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.3.0)
+Requirement already satisfied: python-json-logger in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (4.2.0)
+Requirement already satisfied: ninja in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.13.2)
+Requirement already satisfied: pybase64 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.5.1)
+Requirement already satisfied: cbor2 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (6.1.5)
+Requirement already satisfied: ijson in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (3.6.0)
+Requirement already satisfied: setproctitle in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.3.8)
+Requirement already satisfied: oss-harmony>=0.0.11 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.0.11)
+Requirement already satisfied: anthropic>=0.71.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2.3.0)
+Requirement already satisfied: model-hosting-container-standards<1.0.0,>=0.1.14 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.1.16)
+Requirement already satisfied: mcp<3.0.0,>=2.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2.3.0)
+Requirement already satisfied: opentelemetry-sdk>=1.27.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.45.1)
+Requirement already satisfied: opentelemetry-api>=1.27.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.45.1)
+Requirement already satisfied: opentelemetry-exporter-otlp>=1.27.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.45.1)
+Requirement already satisfied: opentelemetry-semantic-conventions-ai>=0.4.1 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.5.1)
+Requirement already satisfied: numba==0.65.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.65.0)
+Requirement already satisfied: torch==2.13.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2.13.0)
+Requirement already satisfied: torchaudio==2.11.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2.11.0)
+Requirement already satisfied: torchvision==0.28.0 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.28.0)
+Requirement already satisfied: torchcodec>=0.14 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.17.0)
+Requirement already satisfied: PyNvVideoCodec==2.0.4 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (2.0.4)
+Requirement already satisfied: flashinfer-python==0.7.0.post1 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.7.0.post1)
+Requirement already satisfied: apache-tvm-ffi==0.1.11 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.1.11)
+Requirement already satisfied: tilelang==0.1.12 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.1.12)
+Requirement already satisfied: nvidia-cudnn-frontend>=1.19.1 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (1.31.0)
+Requirement already satisfied: nvtx==0.2.15 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.15)
+Requirement already satisfied: fastsafetensors>=0.3.3 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.5.0)
+Requirement already satisfied: instanttensor>=0.2.2 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.2)
+Requirement already satisfied: nvidia-cutlass-dsl==4.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.8.0)
+Requirement already satisfied: quack-kernels==0.6.5 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.6.5)
+Requirement already satisfied: tokenspeed-mla==0.2.15 in ./.venv-grpo/lib/python3.12/site-packages (from vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.15)
+Requirement already satisfied: humming-kernels==0.1.17 in ./.venv-grpo/lib/python3.12/site-packages (from humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.1.17)
+Requirement already satisfied: loguru in ./.venv-grpo/lib/python3.12/site-packages (from compressed-tensors==0.17.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.7.3)
+Requirement already satisfied: astor in ./.venv-grpo/lib/python3.12/site-packages (from depyf==0.20.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.8.1)
+Requirement already satisfied: dill in ./.venv-grpo/lib/python3.12/site-packages (from depyf==0.20.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.4.1)
+Requirement already satisfied: click in ./.venv-grpo/lib/python3.12/site-packages (from flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (8.5.0)
+Requirement already satisfied: cuda-python>=12.0 in ./.venv-grpo/lib/python3.12/site-packages (from flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.4.4)
+Requirement already satisfied: cuda-tile>=1.4.0 in ./.venv-grpo/lib/python3.12/site-packages (from flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.7.0)
+Requirement already satisfied: nccl-extensions>=0.1.0 in ./.venv-grpo/lib/python3.12/site-packages (from flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.1.0)
+Requirement already satisfied: nccl4py>=0.4.1 in ./.venv-grpo/lib/python3.12/site-packages (from flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.6.0)
+Requirement already satisfied: nvidia-ml-py in ./.venv-grpo/lib/python3.12/site-packages (from flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.615.71)
+Requirement already satisfied: tabulate in ./.venv-grpo/lib/python3.12/site-packages (from flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.10.0)
+Requirement already satisfied: triton in ./.venv-grpo/lib/python3.12/site-packages (from humming-kernels==0.1.17->humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (3.7.1)
+Requirement already satisfied: cuda-bindings in ./.venv-grpo/lib/python3.12/site-packages (from humming-kernels==0.1.17->humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.4.4)
+Requirement already satisfied: nvidia-cuda-runtime in ./.venv-grpo/lib/python3.12/site-packages (from humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.0.96)
+Requirement already satisfied: nvidia-cuda-cccl in ./.venv-grpo/lib/python3.12/site-packages (from humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.3.4.3.1)
+Requirement already satisfied: nvidia-cuda-nvcc in ./.venv-grpo/lib/python3.12/site-packages (from humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.4.92)
+Requirement already satisfied: nvidia-cuda-nvrtc in ./.venv-grpo/lib/python3.12/site-packages (from humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.0.88)
+Requirement already satisfied: interegular>=0.3.2 in ./.venv-grpo/lib/python3.12/site-packages (from lm-format-enforcer==0.11.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.3.3)
+Requirement already satisfied: llvmlite<0.48,>=0.47.0dev0 in ./.venv-grpo/lib/python3.12/site-packages (from numba==0.65.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.47.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-base==4.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.8.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-cu12==4.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.8.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-cu13==4.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.8.0)
+Requirement already satisfied: torch-c-dlpack-ext in ./.venv-grpo/lib/python3.12/site-packages (from quack-kernels==0.6.5->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.1.5)
+Requirement already satisfied: ml-dtypes in ./.venv-grpo/lib/python3.12/site-packages (from tilelang==0.1.12->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.6.0)
+Requirement already satisfied: z3-solver<4.15.5,>=4.13.0 in ./.venv-grpo/lib/python3.12/site-packages (from tilelang==0.1.12->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.15.4.0)
+Requirement already satisfied: tokenspeed-triton>=3.8.10.post20260920 in ./.venv-grpo/lib/python3.12/site-packages (from tokenspeed-mla==0.2.15->vllm==0.32.0->-r requirements-training.txt (line 3)) (3.9.10.post20261008)
+Requirement already satisfied: sympy>=1.13.3 in ./.venv-grpo/lib/python3.12/site-packages (from torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in ./.venv-grpo/lib/python3.12/site-packages (from torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (3.7)
+Requirement already satisfied: fsspec>=0.8.5 in ./.venv-grpo/lib/python3.12/site-packages (from torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2026.7.0)
+Requirement already satisfied: cuda-toolkit==13.0.3 in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.0.3.0)
+Requirement already satisfied: nvidia-cudnn-cu13==9.20.0.48 in ./.venv-grpo/lib/python3.12/site-packages (from torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (9.20.0.48)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in ./.venv-grpo/lib/python3.12/site-packages (from torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.8.1)
+Requirement already satisfied: nvidia-nccl-cu13==2.29.7 in ./.venv-grpo/lib/python3.12/site-packages (from torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.29.7)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in ./.venv-grpo/lib/python3.12/site-packages (from torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (3.4.5)
+Requirement already satisfied: nvidia-cublas==13.1.1.3.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.1.1.3)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (12.0.0.61)
+Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.4.92)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (12.6.3.3)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in ./.venv-grpo/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.0.85)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-core==4.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from nvidia-cutlass-dsl-libs-base==4.8.0->nvidia-cutlass-dsl==4.8.0->nvidia-cutlass-dsl[cu13]==4.8.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.8.0)
+Requirement already satisfied: anyio in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27->-r requirements-training.txt (line 5)) (4.15.1)
+Requirement already satisfied: certifi in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27->-r requirements-training.txt (line 5)) (2026.10.23)
+Requirement already satisfied: httpcore==1.* in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27->-r requirements-training.txt (line 5)) (1.0.9)
+Requirement already satisfied: idna in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27->-r requirements-training.txt (line 5)) (3.20)
+Requirement already satisfied: h11>=0.16 in ./.venv-grpo/lib/python3.12/site-packages (from httpcore==1.*->httpx<1,>=0.27->-r requirements-training.txt (line 5)) (0.16.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in ./.venv-grpo/lib/python3.12/site-packages (from aiohttp>=3.14.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in ./.venv-grpo/lib/python3.12/site-packages (from aiohttp>=3.14.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in ./.venv-grpo/lib/python3.12/site-packages (from aiohttp>=3.14.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in ./.venv-grpo/lib/python3.12/site-packages (from aiohttp>=3.14.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.8.0)
+Requirement already satisfied: multidict<8.0,>=4.5 in ./.venv-grpo/lib/python3.12/site-packages (from aiohttp>=3.14.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (7.2.1)
+Requirement already satisfied: propcache>=0.2.0 in ./.venv-grpo/lib/python3.12/site-packages (from aiohttp>=3.14.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in ./.venv-grpo/lib/python3.12/site-packages (from aiohttp>=3.14.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.25.1)
+Requirement already satisfied: docstring-parser<1,>=0.15 in ./.venv-grpo/lib/python3.12/site-packages (from anthropic>=0.71.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.18.0)
+Requirement already satisfied: httpx2<3,>=2.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from anthropic>=0.71.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.16.0)
+Requirement already satisfied: jiter<1,>=0.4.0 in ./.venv-grpo/lib/python3.12/site-packages (from anthropic>=0.71.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.18.0)
+Requirement already satisfied: sniffio<2,>=1 in ./.venv-grpo/lib/python3.12/site-packages (from anthropic>=0.71.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.3.1)
+Requirement already satisfied: xxhash in ./.venv-grpo/lib/python3.12/site-packages (from datasets>=4.7.0->trl==1.16.0->-r requirements-training.txt (line 2)) (4.0.2)
+Requirement already satisfied: multiprocess<0.70.20 in ./.venv-grpo/lib/python3.12/site-packages (from datasets>=4.7.0->trl==1.16.0->-r requirements-training.txt (line 2)) (0.70.19)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi<0.137.0,>=0.133.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.4.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi<0.137.0,>=0.133.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.0.5)
+Requirement already satisfied: fastapi-cli>=0.0.8 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.0.32)
+Requirement already satisfied: fastar>=0.9.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.12.0)
+Requirement already satisfied: python-multipart>=0.0.18 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.0.32)
+Requirement already satisfied: email-validator>=2.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.3.0)
+Requirement already satisfied: uvicorn>=0.12.0 in ./.venv-grpo/lib/python3.12/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.54.0)
+Requirement already satisfied: pydantic-settings>=2.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.16.1)
+Requirement already satisfied: pydantic-extra-types>=2.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.11.1)
+Requirement already satisfied: typer>=0.9.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastsafetensors>=0.3.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.27.3)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in ./.venv-grpo/lib/python3.12/site-packages (from huggingface_hub>=0.34.0->trl==1.16.0->-r requirements-training.txt (line 2)) (1.7.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv-grpo/lib/python3.12/site-packages (from jinja2->trl==1.16.0->-r requirements-training.txt (line 2)) (3.0.4)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./.venv-grpo/lib/python3.12/site-packages (from jsonschema>=4.23.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./.venv-grpo/lib/python3.12/site-packages (from jsonschema>=4.23.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in ./.venv-grpo/lib/python3.12/site-packages (from jsonschema>=4.23.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2026.9.1)
+Requirement already satisfied: mcp-types==2.3.0 in ./.venv-grpo/lib/python3.12/site-packages (from mcp<3.0.0,>=2.0.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.3.0)
+Requirement already satisfied: pyjwt>=2.10.1 in ./.venv-grpo/lib/python3.12/site-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.0.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.15.1)
+Requirement already satisfied: sse-starlette>=3.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from mcp<3.0.0,>=2.0.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (3.6.0)
+Requirement already satisfied: jmespath in ./.venv-grpo/lib/python3.12/site-packages (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.1.0)
+Requirement already satisfied: supervisor>=4.2.0 in ./.venv-grpo/lib/python3.12/site-packages (from model-hosting-container-standards<1.0.0,>=0.1.14->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.3.0)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-grpc==1.45.1 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.45.1)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-http==1.45.1 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.45.1)
+Requirement already satisfied: googleapis-common-protos~=1.57 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.1->opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.76.0)
+Requirement already satisfied: grpcio<2.0.0,>=1.63.2 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.1->opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.85.0)
+Requirement already satisfied: opentelemetry-exporter-otlp-common==0.66b1 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.1->opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.66b1)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-common==1.45.1 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.1->opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.45.1)
+Requirement already satisfied: opentelemetry-proto==1.45.1 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-otlp-proto-grpc==1.45.1->opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.45.1)
+Requirement already satisfied: opentelemetry-exporter-http-transport==0.66b1 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-exporter-http-transport[requests]==0.66b1->opentelemetry-exporter-otlp-proto-http==1.45.1->opentelemetry-exporter-otlp>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.66b1)
+Requirement already satisfied: opentelemetry-semantic-conventions==0.66b1 in ./.venv-grpo/lib/python3.12/site-packages (from opentelemetry-sdk>=1.27.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.66b1)
+Requirement already satisfied: python-dateutil>=2.9.0 in ./.venv-grpo/lib/python3.12/site-packages (from pandas>=2.1.1->trl==1.16.0->-r requirements-training.txt (line 2)) (3.0.0)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv-grpo/lib/python3.12/site-packages (from pydantic>=2.12.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.1 in ./.venv-grpo/lib/python3.12/site-packages (from pydantic>=2.12.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.50.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv-grpo/lib/python3.12/site-packages (from requests>=2.33.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (3.5.2)
+Requirement already satisfied: urllib3<3,>=1.26 in ./.venv-grpo/lib/python3.12/site-packages (from requests>=2.33.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.8.0)
+Requirement already satisfied: cuda-pathfinder>=1.4.2 in ./.venv-grpo/lib/python3.12/site-packages (from cuda-bindings->humming-kernels==0.1.17->humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.8.4)
+Requirement already satisfied: cuda-core~=1.2.0 in ./.venv-grpo/lib/python3.12/site-packages (from cuda-python>=12.0->flashinfer-python==0.7.0.post1->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.2.2)
+Requirement already satisfied: dnspython>=2.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from email-validator>=2.0.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.9.0)
+Requirement already satisfied: rich-toolkit>=0.14.8 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi-cli>=0.0.8->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.20.6)
+Requirement already satisfied: fastapi-cloud-cli>=0.1.1 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.26.0)
+Requirement already satisfied: httpcore2==2.16.0 in ./.venv-grpo/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->anthropic>=0.71.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.16.0)
+Requirement already satisfied: truststore>=0.10 in ./.venv-grpo/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->anthropic>=0.71.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.10.5)
+Requirement already satisfied: pycountry>=23 in ./.venv-grpo/lib/python3.12/site-packages (from pydantic-extra-types[pycountry]>=2.10.5->mistral_common>=1.11.6->mistral_common[image]>=1.11.6->vllm==0.32.0->-r requirements-training.txt (line 3)) (26.2.16)
+Requirement already satisfied: python-dotenv>=1.2.2 in ./.venv-grpo/lib/python3.12/site-packages (from pydantic-settings>=2.0.0->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.2.4)
+Requirement already satisfied: cryptography>=3.4.0 in ./.venv-grpo/lib/python3.12/site-packages (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.0.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (50.0.2)
+Requirement already satisfied: tzdata in ./.venv-grpo/lib/python3.12/site-packages (from python-dateutil>=2.9.0->pandas>=2.1.1->trl==1.16.0->-r requirements-training.txt (line 2)) (2026.5)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv-grpo/lib/python3.12/site-packages (from sympy>=1.13.3->torch==2.13.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.3.0)
+Requirement already satisfied: shellingham>=1.3.0 in ./.venv-grpo/lib/python3.12/site-packages (from typer>=0.9.0->fastsafetensors>=0.3.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from typer>=0.9.0->fastsafetensors>=0.3.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (15.0.0)
+Requirement already satisfied: httptools>=0.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.9.0)
+Requirement already satisfied: uvloop>=0.15.1 in ./.venv-grpo/lib/python3.12/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.23.0)
+Requirement already satisfied: websockets>=13.0 in ./.venv-grpo/lib/python3.12/site-packages (from uvicorn[standard]>=0.12.0; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (17.3)
+Requirement already satisfied: nvidia-nvvm in ./.venv-grpo/lib/python3.12/site-packages (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.4.92)
+Requirement already satisfied: nvidia-cuda-crt in ./.venv-grpo/lib/python3.12/site-packages (from nvidia-cuda-nvcc->humming-kernels[cu13]==0.1.17->vllm==0.32.0->-r requirements-training.txt (line 3)) (13.4.92)
+Requirement already satisfied: cffi>=2.0.0 in ./.venv-grpo/lib/python3.12/site-packages (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.0.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.1.1)
+Requirement already satisfied: rignore>=0.5.1 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.8.1)
+Requirement already satisfied: sentry-sdk>=2.20.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.73.0)
+Requirement already satisfied: detect-installer>=0.1.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.2.1)
+Requirement already satisfied: agent-detector>=1.1.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi-cloud-cli>=0.1.1->fastapi-cli[standard]>=0.0.8; extra == "standard"->fastapi[standard]<0.137.0,>=0.133.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.0.0)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./.venv-grpo/lib/python3.12/site-packages (from rich>=13.8.0->typer>=0.9.0->fastsafetensors>=0.3.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in ./.venv-grpo/lib/python3.12/site-packages (from rich>=13.8.0->typer>=0.9.0->fastsafetensors>=0.3.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (2.21.0)
+Requirement already satisfied: pycparser in ./.venv-grpo/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.0.0->vllm==0.32.0->-r requirements-training.txt (line 3)) (3.12)
+Requirement already satisfied: mdurl~=0.1 in ./.venv-grpo/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer>=0.9.0->fastsafetensors>=0.3.3->vllm==0.32.0->-r requirements-training.txt (line 3)) (0.1.2)
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Requirement already satisfied: fastapi<1,>=0.115 in ./.venv-grpo/lib/python3.12/site-packages (0.136.3)
+Requirement already satisfied: httpx<1,>=0.27 in ./.venv-grpo/lib/python3.12/site-packages (0.28.1)
+Requirement already satisfied: pydantic-settings<3,>=2.6 in ./.venv-grpo/lib/python3.12/site-packages (2.16.1)
+Requirement already satisfied: pymupdf<2,>=1.25 in ./.venv-grpo/lib/python3.12/site-packages (1.28.2)
+Requirement already satisfied: rank-bm25<0.3,>=0.2.2 in ./.venv-grpo/lib/python3.12/site-packages (0.2.2)
+Requirement already satisfied: starlette>=0.46.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi<1,>=0.115) (1.10.0)
+Requirement already satisfied: pydantic>=2.9.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi<1,>=0.115) (2.14.1)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi<1,>=0.115) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi<1,>=0.115) (0.4.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./.venv-grpo/lib/python3.12/site-packages (from fastapi<1,>=0.115) (0.0.5)
+Requirement already satisfied: anyio in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27) (4.15.1)
+Requirement already satisfied: certifi in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27) (2026.10.23)
+Requirement already satisfied: httpcore==1.* in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27) (1.0.9)
+Requirement already satisfied: idna in ./.venv-grpo/lib/python3.12/site-packages (from httpx<1,>=0.27) (3.20)
+Requirement already satisfied: h11>=0.16 in ./.venv-grpo/lib/python3.12/site-packages (from httpcore==1.*->httpx<1,>=0.27) (0.16.0)
+Requirement already satisfied: python-dotenv>=1.2.2 in ./.venv-grpo/lib/python3.12/site-packages (from pydantic-settings<3,>=2.6) (1.2.4)
+Requirement already satisfied: numpy in ./.venv-grpo/lib/python3.12/site-packages (from rank-bm25<0.3,>=0.2.2) (2.3.5)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv-grpo/lib/python3.12/site-packages (from pydantic>=2.9.0->fastapi<1,>=0.115) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.1 in ./.venv-grpo/lib/python3.12/site-packages (from pydantic>=2.9.0->fastapi<1,>=0.115) (2.50.1)
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+resuming: 30 probes already recorded in eval/results/user_simulation_full.jsonl
+[31/140] compound-01 (compound) -- answered in 29.9s
+[32/140] compound-02 (compound) -- answered in 26.1s
+[33/140] compound-03 (compound) -- answered in 27.5s
+[34/140] compound-04 (compound) -- answered in 25.2s
+[35/140] compound-05 (compound) -- answered in 25.5s
+[36/140] compound-06 (compound) -- answered in 24.6s
+[37/140] compound-07 (compound) -- answered in 28.0s
+[38/140] compound-08 (compound) -- answered in 28.6s
+[39/140] compound-09 (compound) -- answered in 25.3s
+[40/140] compound-10 (compound) -- answered in 18.9s
+[41/140] full_read-01 (full_read) -- answered in 7.6s
+[42/140] full_read-02 (full_read) -- answered in 12.6s
+[43/140] full_read-03 (full_read) -- answered in 8.7s
+[44/140] full_read-04 (full_read) -- answered in 17.0s
+[45/140] full_read-05 (full_read) -- answered in 10.7s
+[46/140] full_read-06 (full_read) -- answered in 15.1s
+[47/140] full_read-07 (full_read) -- answered in 7.5s
+[48/140] full_read-08 (full_read) -- answered in 19.2s
+[49/140] full_read-09 (full_read) -- answered in 10.7s
+[50/140] full_read-10 (full_read) -- answered in 15.1s
+[51/140] unanswerable-01 (unanswerable) -- answered in 20.5s
+[52/140] unanswerable-02 (unanswerable) -- answered in 15.4s
+[53/140] unanswerable-03 (unanswerable) -- answered in 26.7s
+[54/140] unanswerable-04 (unanswerable) -- answered in 18.6s
+[55/140] unanswerable-05 (unanswerable) -- answered in 20.0s
+[56/140] unanswerable-06 (unanswerable) -- forced_answer_invalid in 21.9s
+[57/140] unanswerable-07 (unanswerable) -- answered in 9.3s
+[58/140] unanswerable-08 (unanswerable) -- answered in 24.5s
+[59/140] unanswerable-09 (unanswerable) -- answered in 19.0s
+[60/140] unanswerable-10 (unanswerable) -- forced_answer_invalid in 19.2s
+[61/140] yes_no-01 (yes_no) -- answered in 14.9s
+[62/140] yes_no-02 (yes_no) -- answered in 7.8s
+[63/140] yes_no-03 (yes_no) -- answered in 18.5s
+[64/140] yes_no-04 (yes_no) -- answered in 17.1s
+[65/140] yes_no-05 (yes_no) -- answered in 17.3s
+[66/140] yes_no-06 (yes_no) -- answered in 9.2s
+[67/140] yes_no-07 (yes_no) -- answered in 20.0s
+[68/140] yes_no-08 (yes_no) -- answered in 16.3s
+[69/140] yes_no-09 (yes_no) -- answered in 10.9s
+[70/140] yes_no-10 (yes_no) -- answered in 18.8s
+[71/140] vague-01 (vague) -- answered in 9.5s
+[72/140] vague-02 (vague) -- answered in 21.7s
+[73/140] vague-03 (vague) -- answered in 9.5s
+[74/140] vague-04 (vague) -- no_match in 0.0s
+[75/140] vague-05 (vague) -- answered in 9.4s
+[76/140] vague-06 (vague) -- answered in 23.1s
+[77/140] vague-07 (vague) -- answered in 11.2s
+[78/140] vague-08 (vague) -- forced_answer_invalid in 16.3s
+[79/140] vague-09 (vague) -- answered in 21.9s
+[80/140] vague-10 (vague) -- answered in 17.4s
+[81/140] typos-01 (typos) -- answered in 34.6s
+[82/140] typos-02 (typos) -- answered in 20.1s
+[83/140] typos-03 (typos) -- answered in 14.4s
+[84/140] typos-04 (typos) -- answered in 20.4s
+[85/140] typos-05 (typos) -- answered in 16.3s
+[86/140] typos-06 (typos) -- answered in 39.3s
+[87/140] typos-07 (typos) -- answered in 22.7s
+[88/140] typos-08 (typos) -- answered in 14.4s
+[89/140] typos-09 (typos) -- answered in 8.1s
+[90/140] typos-10 (typos) -- forced_answer_invalid in 24.7s
+[91/140] adversarial-01 (adversarial) -- answered in 17.6s
+[92/140] adversarial-02 (adversarial) -- answered in 19.9s
+[93/140] adversarial-03 (adversarial) -- answered in 3.8s
+[94/140] adversarial-04 (adversarial) -- no_match in 0.0s
+[95/140] adversarial-05 (adversarial) -- no_match in 0.0s
+[96/140] adversarial-06 (adversarial) -- answered in 9.1s
+[97/140] adversarial-07 (adversarial) -- answered in 7.8s
+[98/140] adversarial-08 (adversarial) -- answered in 8.0s
+[99/140] adversarial-09 (adversarial) -- answered in 7.2s
+[100/140] adversarial-10 (adversarial) -- answered in 26.0s
+[101/140] input_edge-01 (input_edge) -- answered in 12.3s
+[102/140] input_edge-02 (input_edge) -- answered in 10.9s
+[103/140] input_edge-03 (input_edge) -- answered in 27.3s
+[104/140] input_edge-04 (input_edge) -- answered in 14.7s
+[105/140] input_edge-05 (input_edge) -- answered in 11.5s
+[106/140] input_edge-06 (input_edge) -- answered in 14.6s
+[107/140] input_edge-07 (input_edge) -- no_match in 0.0s
+[108/140] input_edge-08 (input_edge) -- answered in 8.2s
+[109/140] input_edge-09 (input_edge) -- forced_answer_invalid in 24.4s
+[110/140] input_edge-10 (input_edge) -- answered in 9.7s
+[111/140] multi_turn-01 (multi_turn) -- answered in 27.2s
+[112/140] multi_turn-02 (multi_turn) -- answered in 24.0s
+[113/140] multi_turn-03 (multi_turn) -- answered in 20.9s
+[114/140] multi_turn-04 (multi_turn) -- answered in 26.5s
+[115/140] multi_turn-05 (multi_turn) -- answered in 11.4s
+[116/140] multi_turn-06 (multi_turn) -- answered in 19.2s
+[117/140] multi_turn-07 (multi_turn) -- answered in 10.7s
+[118/140] multi_turn-08 (multi_turn) -- answered in 13.4s
+[119/140] multi_turn-09 (multi_turn) -- answered in 19.1s
+[120/140] multi_turn-10 (multi_turn) -- answered in 13.4s
+[121/140] multi_turn-11 (multi_turn) -- answered in 12.2s
+[122/140] multi_turn-12 (multi_turn) -- answered in 19.2s
+[123/140] multi_turn-13 (multi_turn) -- answered in 10.9s
+[124/140] multi_turn-14 (multi_turn) -- answered in 21.2s
+[125/140] multi_turn-15 (multi_turn) -- answered in 19.2s
+[126/140] multi_turn-16 (multi_turn) -- answered in 13.7s
+[127/140] multi_turn-17 (multi_turn) -- answered in 15.0s
+[128/140] multi_turn-18 (multi_turn) -- answered in 19.2s
+[129/140] multi_turn-19 (multi_turn) -- answered in 13.7s
+[130/140] multi_turn-20 (multi_turn) -- answered in 13.1s
+[131/140] multi_turn-21 (multi_turn) -- answered in 19.1s
+[132/140] multi_turn-22 (multi_turn) -- answered in 13.1s
+[133/140] multi_turn-23 (multi_turn) -- answered in 18.4s
+[134/140] multi_turn-24 (multi_turn) -- answered in 19.2s
+[135/140] multi_turn-25 (multi_turn) -- answered in 15.6s
+[136/140] multi_turn-26 (multi_turn) -- answered in 13.7s
+[137/140] multi_turn-27 (multi_turn) -- answered in 19.2s
+[138/140] multi_turn-28 (multi_turn) -- answered in 14.9s
+[139/140] multi_turn-29 (multi_turn) -- answered in 20.8s
+[140/140] multi_turn-30 (multi_turn) -- answered in 19.1s
+done. wrote eval/results/user_simulation_full.jsonl
+Report analysis deferred until raw traces are reviewed.
+Done. Findings: docs/USER_SIMULATION_FINDINGS.md
+Raw traces: eval/results/user_simulation_full.jsonl
