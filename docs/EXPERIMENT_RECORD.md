@@ -888,3 +888,74 @@ SIGNIFICANT at |t|>=1.96
 两档都没触发25%熔断，服务在低并发下保持可用。但并发从2到3，平均延迟涨了44%（21.4s→30.9s），说明单GPU部署对并发非常敏感，扩容性差——这是agent多轮调用+单GPU serving的硬限制，不是待优化的bug。另外warmup阶段本身有一次SSE/missing-done失败，服务仍响应，没有阻断测试，值得后续做demo展示前留意。
 
 **结论**：单并发/低并发demo可用，错误率10-12%量级，延迟几十秒量级；不代表系统性能好，只是给"demo能跑"兜底的工程可行性数据，跟agent-vs-RAG的研究结论无关，不纳入显著性检验体系。
+
+
+## 2026-12-07 强制先 read 再回答：决定性配对检验不显著，关闭实验线
+
+来源：用户提供的 CARC `sacct` 与 `scripts.paired_ttest` 原始终端输出。
+训练 job `15097335` 已完成，checkpoint `checkpoints/p1-7b-require-read`；
+交接记录确认 `training_verification.json` 中 `require_read_before_answer: true`。
+评测 job `15224192`：`COMPLETED`、`0:0`、`00:06:43`。
+这是训练时 rollout 的结构性约束，不是 reward bonus，也不等于已验证评测时的 read 频率提高。
+
+| 项目 | 对照组 | 强制 read 组 / 配对结果 |
+|---|---|---|
+| 基础模型 | Qwen2.5-7B-Instruct | 相同 |
+| checkpoint | `p1-7b-data1000-step1000` | `p1-7b-require-read` |
+| 训练配置 | limit=1000，max_steps=1000 | 相同，另启用 `--require-read-before-answer` |
+| 评测 | newcode，validation，seed=599 | validation，seed=599 |
+| 配对单位 | 先按题平均各 rollout | 302 道共享 question_id |
+| mean Answer F1 | 当前未取得完整原始 rollout，绝对均值不填 | 当前未取得，不由历史四舍五入数字反推 |
+| mean_diff（强制 read − 对照） | — | **−0.0279（−2.79 个百分点）** |
+| sample_std（配对差值） | — | 0.3618 |
+| t_stat | — | **−1.341** |
+| 项目显著性阈值 | — | abs(t_stat) >= 1.96 |
+| 显著性 | — | **不显著** |
+
+原始命令与完整输出（转录用户终端输出，本地没有重新跑评测或检验）：
+
+```bash
+python -m scripts.paired_ttest \
+  eval/rollout_scoring-p1-7b-data1000-step1000-newcode-validation-seed599/rollouts.jsonl \
+  eval/rollout_scoring-p1-7b-require-read-validation-seed599/rollouts.jsonl \
+  answer_f1
+```
+
+```text
+metric=answer_f1 n=302 mean_diff=-0.0279 sample_std=0.3618 t_stat=-1.341
+NOT significant at |t|>=1.96
+```
+
+**结论与决定**：没有观察到显著改善；点估计下降，但下降本身同样不显著。
+不能据此说两者等效、强制 read 已证实有害、所有多轮阅读无效，或 reward 已被证明是唯一根因。
+依项目既定纪律记录并**关闭这条实验线，不重跑、不追加调参**。
+此前同一个训练后 7B checkpoint 上 RAG 优于 agent（test 480 题，t=−4.892）的证据
+没有被本次结果推翻；但本次直接比较的是两个 agent checkpoint，validation 302 题，
+不是新的 RAG 对照，也不能跨数据集拼接成强制 read vs RAG 的显著性结论。
+当前没有取得此次 rollout 的动作分布，因此不声称模型在评测中实际更常用 read。
+本条结论更新了上文的未来实验建议，不修改历史记录或生产行为。
+
+## 2026-12-07 CARC user simulation 收尾：140 条 trace 齐全，报告建议逐项审查
+
+原 job `15224190` 因 compound 题没有顶层 `expected["answers"]` 崩溃；
+保留历史 30 条，只应用既有 `e0b3bfe` 评分修复，续跑 job `15622872`
+新增 110 条，`COMPLETED`、`0:0`、`00:32:33`。这是 **3B demo 诊断**，
+与上面的 7B 训练实验分开。140 条均无 `run_config`，前 30 条的配置身份不完整。
+
+| 指标 | 结果 |
+|---|---:|
+| 唯一 probe / 完整原始 step | 140 / 523 |
+| answered / forced_answer_invalid / no_match | 129 / 7 / 4 |
+| search / read 尝试（成功 / 错误） | 274 / 4（3 / 1） |
+| 全部有 gold 的题目数 | 80 |
+| Answer F1（失败计零） | 0.1766 |
+| 仅对 75 个已有 F1 字段求均值（会漏失败，不作主指标） | 0.1884 |
+
+完整类别表、原始文本、逐项 PROPOSALS 审查与版本限制见
+`docs/USER_SIMULATION_FINDINGS.md`；浏览器完整版单独保留在
+`docs/USER_SIMULATION_BROWSER_2026-11-29.md`。原始 trace、执行源码和哈希入库于
+`eval/user_simulation_results/carc-15622872/`。
+修正报告推断：零字面 F1 不等于编造；无目标输入的 no_match 不等于检索故障；
+`multi_turn` 实为独立请求；`evidence_f1_seen` 存在原始 read 参数与规范 ID 不匹配的计量问题。
+旧 corpus 的 padded-input 错路由不能当成 main 已修复代码的新回归。
+本次只整理证据与报告，模型/prompt/reward 及生产代码均未改动，也未新提交 CARC job。

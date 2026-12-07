@@ -903,3 +903,26 @@ prompt对齐后**没有显著改善**(第一个检验不显著)——推翻"prom
 ## 2026-11-29 demo部署压测(job 15097334)——跟研究结论无关的工程可行性数据
 
 单GPU+LoRA adapter serve `checkpoints/p1-data1000-step1000`的`/api/chat`,`concurrency=[2,3]`各140请求。并发2:错误率10.7%,p50=20.2s;并发3:错误率12.1%,p50=30.3s(比并发2涨44%)。都没触发25%熔断,低并发下服务可用,但并发敏感、扩容性差——单GPU serving的硬限制。不纳入显著性检验,只是demo可行性参考,完整数字见`docs/EXPERIMENT_RECORD.md`同日节。
+
+
+## 2026-12-07 强制 read 实验收尾：不显著，关闭；user simulation trace 已收齐
+
+7B `p1-7b-require-read`（训练 job `15097335`，评测 job `15224192`）与同配方
+`p1-7b-data1000-step1000-newcode` 在 validation seed599 上配对：
+
+```text
+metric=answer_f1 n=302 mean_diff=-0.0279 sample_std=0.3618 t_stat=-1.341
+NOT significant at |t|>=1.96
+```
+
+差值为强制 read − 对照。未见显著改善，下降也不显著；按纪律关闭、不重跑。
+这不是新的 RAG 对照，未推翻已有同 checkpoint RAG 优于 agent 的证据；
+尚未取得动作分布，不能声称评测 read 频率已提高。完整数字表、命令、原始输出及
+边界见 `docs/EXPERIMENT_RECORD.md` 同日节。上文保留的 bonus/read 建议是历史背景，
+不构成继续重跑本实验线的安排。
+
+另：3B user simulation 原 job `15224190` 的 compound 评分崩溃复用既有修复解决，
+续跑 `15622872` 完成（32m33s），历史30+新增110条齐全；80道有gold、失败计零F1=0.1766。
+已逐条审查报告建议并保留浏览器完整版；多轮标签并未实际传入上下文，零字面F1也不等于编造。
+详见 `docs/USER_SIMULATION_FINDINGS.md` 和 `eval/user_simulation_results/carc-15622872/`。
+仅更新文档/证据，未修改模型、prompt、reward 或生产实现。

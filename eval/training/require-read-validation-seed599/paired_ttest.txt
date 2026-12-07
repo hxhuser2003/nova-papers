@@ -1,0 +1,2 @@
+metric=answer_f1 n=302 mean_diff=-0.0279 sample_std=0.3618 t_stat=-1.341
+NOT significant at |t|>=1.96
